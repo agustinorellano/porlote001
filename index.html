@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Por Lote — Drop 001</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Moontime&family=Montserrat:wght@500&display=swap">
+<style>
+.brand,h1 .script{font-family:Moontime,'Segoe Script',cursive;font-weight:400}
+h1 .script{display:flex;align-items:center;gap:6px;width:max-content;font-size:clamp(62px,8vw,96px);line-height:1;letter-spacing:0}
+h1 .script::after{content:"";width:.7em;height:2px;background:currentColor;transform:rotate(-5deg)}
+h1 .drop-name{display:block;font:500 13px Montserrat,'Helvetica Neue',Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;margin-top:4px}
+header .brand{font-size:34px;letter-spacing:0;line-height:1}
+:root{--bg:#d9d3c8;--paper:#ece8e0;--ink:#1d1a16;--muted:#5d574d;--line:#b7afa0;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Helvetica,Arial,sans-serif;overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+[hidden]{display:none!important}
+header{height:68px;display:flex;align-items:center;gap:24px;padding:0 24px;border-bottom:1px solid var(--line)}
+.brand{margin-right:auto;font-weight:700;letter-spacing:.2em;font-size:14px;text-decoration:none;color:inherit}
+nav a{color:inherit;text-decoration:none;font-size:13px;margin-left:18px}
+
+h1{font-size:clamp(28px,5vw,46px);font-weight:400;letter-spacing:-.02em;margin:0 0 8px}
+h2{font-size:18px;font-weight:400;margin:0 0 12px}
+p{line-height:1.55}
+.muted{color:var(--muted);font-size:13px}
+.label{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.cta{display:block;width:100%;min-height:52px;background:var(--ink);color:#fff;font-size:13px}
+.cta:disabled{opacity:.45;cursor:default}
+
+.drop{display:grid;grid-template-columns:minmax(0,1fr) 360px;height:calc(100svh - 68px);min-height:560px}
+.left{display:flex;flex-direction:column;min-width:0}
+.intro{padding:28px 32px 0}
+.stage{position:relative;flex:1;min-height:300px;overflow:hidden;touch-action:pan-y;user-select:none;cursor:grab}
+.item{position:absolute;left:0;top:0;width:var(--w);will-change:transform}
+.item{height:var(--h);transform-origin:50% 100%}
+.item img{display:block;width:100%;height:100%;object-fit:contain;object-position:bottom;pointer-events:none}
+.item svg{position:absolute;left:15%;top:14%;width:70%;height:auto;filter:drop-shadow(0 18px 16px rgb(40 30 20/.22))}
+.controls{display:flex;align-items:center;gap:8px;padding:0 24px 20px}
+.icon{width:44px;height:44px;flex:none}
+.ticks{display:flex;flex:1;gap:6px;min-width:0}
+.tick{flex:1 1 30px;height:44px;padding:0;min-width:0}
+.tick i{display:block;height:2px;background:rgb(29 26 22/.16)}
+.tick[aria-current=true]{flex-grow:3}
+.tick[aria-current=true] i{background:var(--ink)}
+aside{background:var(--paper);border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.drop{grid-template-rows:minmax(0,1fr)}
+.info{flex:1;min-height:0;overflow:auto;padding:32px 28px 16px}
+.buy{flex:none;padding:16px 28px 14px;border-top:1px solid var(--line);background:var(--paper)}
+.buy .sizes{margin:8px 0 12px}.buy p{margin:10px 0 0;text-align:center;font-size:12px}
+.qr-link{display:block;color:inherit;font-size:13px;margin-bottom:18px}
+summary{cursor:pointer;font-size:13px;text-decoration:underline;text-underline-offset:4px}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:12px}
+th,td{text-align:left;padding:8px 0;border-bottom:1px solid var(--line)}
+.tags .qr{width:3.83cm;height:3.83cm;margin:0 auto}.tags .barcode{width:6cm;height:2cm;margin:0 auto}.tags .code{margin-bottom:12px}
+@media print{header,.note,.noprint{display:none!important}body,.card{background:#fff}.card{break-inside:avoid}}
+.pieces{list-style:none;padding:0;margin:20px 0;border-top:1px solid var(--line)}
+.pieces li{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px}
+.sizes{display:flex;gap:8px;margin:10px 0 20px}
+.sizes button{min-width:46px;height:40px;border:1px solid var(--line);border-radius:30px;font-size:12px}
+.sizes button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.barcode{display:block;background:#fff;padding:10px 0;width:100%;height:80px}
+.qr{display:block;width:180px;height:180px;margin:10px 0}
+.code{font:12px ui-monospace,Consolas,monospace;letter-spacing:.2em;text-align:center;margin:6px 0 20px}
+
+.page{max-width:460px;margin:0 auto;padding:40px 20px 60px}
+.card{background:var(--paper);padding:24px;margin-top:20px}
+.field{width:100%;height:48px;border:1px solid var(--line);background:#fff;padding:0 14px;margin-bottom:10px;text-transform:uppercase}
+.meter{height:6px;background:rgb(29 26 22/.14);margin:14px 0}
+.meter b{display:block;height:100%;background:var(--ink);width:0;transition:width .9s var(--ease)}
+.score{font-size:56px;letter-spacing:-.03em;line-height:1}
+.note{font-size:11px;color:var(--muted);text-align:center;padding:14px}
+.left{position:relative}
+.co-posts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
+@media (max-width:800px){.co-posts{grid-template-columns:1fr}}
+.co-post{position:relative;display:block;aspect-ratio:3/4;padding:0;border-radius:22px;overflow:hidden;cursor:pointer;text-align:left;background:var(--paper)}
+.co-post img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 25%;transition:transform .5s}
+.co-post:hover img{transform:scale(1.05)}
+.co-cover{position:absolute;left:0;right:0;bottom:0;display:block;padding:80px 20px 20px;color:#fff;background:linear-gradient(transparent,rgba(12,12,12,.85))}
+.co-cover .label{display:block;margin:0 0 6px;color:#efe5c9}
+.co-cover b{display:block;font-size:22px;line-height:1.25}
+.post-hero{position:relative;margin:-28px -28px 20px;height:320px}
+.post-hero img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+#post .post-hero h2{margin:0;font-size:28px;line-height:1.2;color:#fff}
+.post-close{position:absolute;top:14px;right:14px;z-index:2;font-size:13px;padding:8px 14px;border-radius:20px;background:var(--paper)}
+@media (max-width:800px){.co-post{aspect-ratio:4/5}.post-hero{height:260px}}
+.co-blog{max-width:1100px;margin:72px auto 0;width:calc(100% - 48px);text-align:center}
+.co-blog h2{font-size:clamp(24px,3vw,34px);margin:0 0 4px}
+#post{width:min(620px,calc(100vw - 32px));max-height:86vh;overflow:auto;box-sizing:border-box;padding:28px}
+#post p{line-height:1.6}
+#post-list{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px;font-size:14px;overflow-wrap:anywhere}
+#post-list b{display:block}
+#post-form{display:flex;gap:8px}
+#post-form .field{flex:1;min-width:0;text-transform:none;margin:0}
+#post-form .cta{width:auto;flex:none;margin:0;padding-left:22px;padding-right:22px}
+.post-note{font-size:12px}
+@media (max-width:800px){.co-blog{width:calc(100% - 32px);margin-top:48px}.co-posts{grid-template-columns:1fr}#post-form{flex-direction:column}}
+.co-head{text-align:center;padding:0 16px}.co-head h1{margin:0 0 4px}.co-head p{margin:0}
+.co-stage{position:relative;height:clamp(400px,calc(100svh - 300px),600px);perspective:1400px;touch-action:pan-y;cursor:grab;user-select:none}
+.co-stage:active{cursor:grabbing}
+.co-stage ul{list-style:none;margin:0;padding:0;position:absolute;inset:0;transform-style:preserve-3d}
+.co-stage li{position:absolute;left:50%;top:50%;width:clamp(210px,22vw,320px)}
+.co-stage figure{margin:0;position:relative}
+.co-stage img{display:block;width:100%;height:clamp(260px,calc(100svh - 390px),427px);object-position:50% 12%;object-fit:cover;border-radius:22px;background:var(--paper)}
+.co-stage figcaption{position:absolute;left:12px;bottom:12px;font-size:12px;padding:6px 12px;border-radius:20px;background:rgba(22,22,22,.75);color:#efe5c9}
+.co-arrows{display:flex;justify-content:center;gap:12px}
+.co-arrows button{width:46px;height:46px;border-radius:50%;border:1px solid var(--ink)}
+.co-ref{max-width:1100px;margin:64px auto 0;width:calc(100% - 48px);box-sizing:border-box;background:#161616;color:#efe5c9;border-radius:32px;padding:56px 40px 36px;text-align:center}
+.co-ref p{margin:0}
+.co-ref .label{color:#c9932b}
+.co-big{font-size:clamp(88px,13vw,160px);font-weight:700;line-height:1;color:#c9932b;letter-spacing:-4px;margin:8px 0 4px!important}
+.co-ref h2{font-size:clamp(24px,3vw,34px);margin:0 0 12px}
+.co-lead{max-width:56ch;margin:0 auto!important;opacity:.8;line-height:1.6}
+.co-steps{list-style:none;counter-reset:ref;margin:40px 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.co-steps li{counter-increment:ref;background:rgba(239,229,201,.07);border-radius:20px;padding:24px 16px}
+.co-steps li::before{content:counter(ref);display:grid;place-items:center;width:36px;height:36px;margin:0 auto 14px;border-radius:50%;background:#c9932b;color:#161616;font-weight:700;font-size:14px}
+.co-steps b{display:block;margin-bottom:6px}.co-steps span{display:block;font-size:13px;line-height:1.5;opacity:.7}
+.co-act{max-width:520px;margin:0 auto}
+.co-act [hidden]{display:none}
+.co-act .cta{background:#efe5c9;color:#161616}
+.co-act>.cta{width:100%}
+.co-link{display:flex;gap:8px}
+.co-link .field{flex:1;min-width:0;text-transform:none;background:#fff;color:#161616;margin:0}
+.co-link .cta{width:auto;flex:none;padding-left:24px;padding-right:24px;margin:0}
+.co-wa{display:inline-block;margin:14px 0 4px;color:inherit}
+.co-ref .co-note{font-size:12px;opacity:.55;margin-top:24px;line-height:1.6}
+@media (max-width:800px){.community{padding-top:32px}.co-ref{width:calc(100% - 32px);padding:40px 18px 28px;margin-top:40px}.co-steps{grid-template-columns:1fr 1fr;margin:28px 0}.co-link{flex-direction:column}header nav{gap:10px;font-size:12px}}
+.community{padding:48px 0 72px;overflow:hidden}
+.community[hidden]{display:none}
+.ph:not(:first-child){overflow:hidden}
+.ph:not(:first-child).on>*{animation:rise .5s cubic-bezier(.2,.8,.3,1) both}
+.ph:not(:first-child).on .ph-title{animation-delay:.1s}
+.ph:not(:first-child).on .ph-big{animation:pop .7s .25s cubic-bezier(.2,1.6,.4,1) both}
+.ph:not(:first-child).on .ph-big+p{animation-delay:.45s}
+.ph:not(:first-child).on .meter{animation-delay:.55s}
+.ph:not(:first-child).on .meter b{animation:fill .9s .8s ease-out both}
+.ph:not(:first-child).on .meter+p{animation-delay:.65s}
+.ph .burst{position:absolute;left:50%;top:48%;width:8px;height:14px;margin:-7px -4px;border-radius:3px;opacity:0;pointer-events:none}
+.ph:not(:first-child).on .burst{animation:burst 1.1s .35s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes pop{from{opacity:0;transform:scale(.3)}}
+@keyframes fill{from{width:0}}
+.ph:nth-child(3).on .meter b{animation:fill100 1.4s .5s ease-in-out both}
+@keyframes fill100{from{width:20%}}
+@keyframes burst{0%{opacity:0;transform:none}15%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+@media (prefers-reduced-motion:reduce){.ph:not(:first-child).on *{animation:none!important}}
+.ph p.ph-brand{position:absolute;top:22px;left:22px;font-size:24px;line-height:28px;color:var(--ink);white-space:nowrap}
+.ph-bell{position:absolute;top:20px;right:20px;width:32px;height:32px;overflow:visible;color:var(--ink)}
+.ph-bell .swing{transform-origin:12px 4px}
+.ph.on .ph-bell .swing{animation:ring 2s 1.1s ease-in-out infinite}
+.ph.on .ph-bell .dot{transform-origin:18px 6px;animation:pop .5s 1.1s both}
+.ph-lock{width:52px;height:60px;flex:none;overflow:visible;color:var(--ink);margin-bottom:8px}
+.ph-lock .shackle{transform-origin:35px 27px;transform:translateY(-6px) rotate(32deg)}
+.ph:nth-child(3).on .ph-bell{animation:none}
+.ph:nth-child(3).on .ph-lock .shackle{animation:unlock .6s .55s cubic-bezier(.3,1.5,.5,1) both}
+.ph:nth-child(3).on .ph-title{animation-delay:1.1s}
+.ph:nth-child(3).on .ph-big{animation-delay:1.3s}
+.ph:nth-child(3).on .ph-big+p{animation-delay:1.45s}
+.ph:nth-child(3).on .meter{animation-delay:1.55s}
+.ph:nth-child(3).on .meter b{animation-delay:1.6s}
+.ph:nth-child(3).on .meter+p{animation-delay:1.65s}
+.ph:nth-child(3).on .burst{animation-delay:1.1s}
+@keyframes unlock{from{transform:none}}
+@keyframes ring{0%,45%,100%{transform:none}5%{transform:rotate(18deg)}12%{transform:rotate(-16deg)}19%{transform:rotate(12deg)}26%{transform:rotate(-8deg)}33%{transform:rotate(4deg)}}
+.points{max-width:1040px;margin:0 auto;padding:48px 24px 72px;display:grid;grid-template-columns:360px minmax(0,1fr);gap:20px 32px;align-items:start}
+.points[hidden]{display:none}
+.pt-head{grid-column:1/-1}.pt-head h1{margin-bottom:4px}.pt-head p{margin:0;color:var(--muted)}
+.pt-score{grid-row:2/span 2;background:#161616;color:#efe5c9;border-radius:28px;padding:36px 28px;text-align:center}
+.pt-ring{--p:0;width:220px;height:220px;margin:0 auto 24px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#c9932b calc(var(--p)*1%),rgba(239,229,201,.15) 0)}
+.pt-ring>div{width:190px;height:190px;border-radius:50%;background:#161616;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.pt-ring span{font-size:72px;font-weight:700;line-height:1}
+.pt-ring small{font-size:13px;opacity:.7}
+.pt-reward{font-size:22px;margin:0}.pt-sub{font-size:14px;opacity:.7;margin:6px 0 0}
+.pt-score .cta{background:#efe5c9;color:#161616;margin-top:24px}
+.pt-score .cta[hidden]{display:none}
+.points .card{margin:0;grid-column:2}
+.points ul{list-style:none;margin:0;padding:0}
+.points li{display:flex;align-items:center;gap:12px;padding:12px 0;font-size:14px}
+.points li b{margin-left:auto;font-variant-numeric:tabular-nums}
+.pt-ways i{width:22px;height:22px;flex:none;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:12px}
+.pt-ways .done i{background:var(--ink);border-color:var(--ink);color:#fff}
+.pt-ways em{font-style:normal;color:var(--muted)}
+.pt-ways .cta{margin-top:16px}
+#reset{display:block;margin:14px auto 0;font-size:13px}
+@media (max-width:800px){.points{display:flex;flex-direction:column;align-items:stretch;padding:32px 16px 48px}}
+.scanpage{max-width:1040px;margin:0 auto;padding:56px 24px 72px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:72px;align-items:start}
+.scanpage[hidden]{display:none}
+.scanpage h1{line-height:1.15;margin-bottom:28px}
+.ph-steps{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ph-steps button{display:block;width:100%;text-align:left;padding:16px 20px;border-radius:20px}
+.ph-steps b{display:block;font-size:16px;font-weight:600}
+.ph-steps span{display:block;font-size:14px;color:var(--muted);margin-top:4px}
+.ph-steps [aria-current=true]{background:var(--paper)}
+.ph-steps{counter-reset:paso}
+.ph-steps button{position:relative;padding-left:68px;counter-increment:paso}
+.ph-steps button::before{content:counter(paso);position:absolute;left:18px;top:18px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--ink);font-size:14px}
+.ph-steps [aria-current=true]::before{background:var(--ink);color:#fff}
+.phone{position:sticky;top:24px;width:300px;height:580px;border:10px solid #161616;border-radius:46px;background:var(--paper);overflow:hidden;box-shadow:0 24px 48px rgba(40,30,20,.25)}
+.ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:28px 22px;text-align:center;opacity:0;transition:opacity .5s}
+.ph.on{opacity:1}
+.ph p{margin:0}
+.ph .meter{width:100%}
+.ph-title{font-size:22px;line-height:1.2;margin-top:8px!important}
+.ph-big{font-size:88px;font-weight:700;line-height:1.1}
+.ph-cam{position:relative;width:100%;margin:18px 0}
+.ph-cam>img{display:block;width:100%}
+.ph-qr{position:absolute;right:6%;bottom:-6%;width:104px;padding:7px;background:#fff;border-radius:12px;outline:3px solid #c9932b;outline-offset:5px;overflow:hidden}
+.ph-qr .qr{width:100%;height:auto;margin:0;border-radius:0}
+.ph-qr::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:#c9932b;animation:scanline 1.8s ease-in-out infinite alternate}
+@keyframes scanline{to{top:calc(100% - 3px)}}
+@media (max-width:800px){.scanpage{display:block;padding:32px 16px 48px}.phone{position:relative;top:0;margin:32px auto 0;width:280px;height:540px}}
+@media (prefers-reduced-motion:reduce){.ph{transition:none}.ph-qr::after{animation:none;display:none}}
+.item img.solo{display:none}
+.stage.hanger .item img.solo{display:block;position:absolute;left:-8%;top:24%;width:116%;height:auto;max-width:none}
+.stage.hanger .item.has-solo svg{display:none}
+header nav{display:flex;align-items:center}
+.menu{position:relative;font-size:13px}
+.menu summary{list-style:none;cursor:pointer}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary::after{content:" ▾";font-size:10px}
+.menu div{position:absolute;top:calc(100% + 14px);right:0;z-index:3000;min-width:150px;padding:8px;border-radius:16px;background:var(--paper);box-shadow:0 8px 24px rgba(0,0,0,.14)}
+.menu div a{display:block;margin:0;padding:10px 14px;border-radius:10px}
+.menu div a:hover{background:var(--bg)}
+@media (max-width:480px){.menu{font-size:11px}}
+.cta{border-radius:30px}
+.card{border-radius:20px}
+.meter,.meter b{border-radius:6px}
+.field{border-radius:30px;padding:0 20px}
+.sheet{border-radius:24px}
+.sheet.side{border-radius:24px 0 0 24px}
+.sheet .field{text-transform:none}
+.barcode,.qr{border-radius:8px}
+.hero{grid-template-rows:100%}
+.hero-media{position:relative;height:100%;aspect-ratio:1122/1402;max-width:62vw;min-height:0;overflow:hidden}
+.hero .hero-media img{position:absolute;inset:0;width:100%;height:100%;max-width:none;aspect-ratio:auto;object-fit:cover;opacity:0}
+.hero .hero-media img.on{opacity:1}
+.hero .hero-media .s1{transform:scale(1);transition:opacity 1s,transform 0s 1s}
+.hero .hero-media .s1.on{transform:scale(1.07);transition:opacity 1s,transform 7s ease-out}
+.hero .hero-media .s2{object-position:50% 0;transition:opacity 1s,object-position 0s 1s}
+.hero .hero-media .s2.on{object-position:50% 100%;transition:opacity 1s,object-position 5.5s ease-in-out 1.2s}
+.hero-nav{position:absolute;right:14px;bottom:14px;display:flex;align-items:center;gap:4px;padding:2px 10px;border-radius:30px;background:rgba(0,0,0,.55);color:#fff}
+.hero-nav button{height:32px;min-width:28px;color:#fff;font-size:11px;display:grid;place-items:center}
+.hero-nav i{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.4}
+.hero-nav [aria-current=true] i{opacity:1}
+@media (max-width:800px){.hero-media{width:100%;height:auto;max-width:none;flex:none}}
+@media (prefers-reduced-motion:reduce){.hero .hero-media img,.hero .hero-media img.on{transition:none;transform:none}.hero .hero-media .s2,.hero .hero-media .s2.on{object-position:50% 25%}}
+.foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px;padding:40px clamp(16px,5vw,72px);background:#161616;color:#efe5c9;font-size:14px}
+.foot .script{font-size:44px;font-family:Moontime,'Segoe Script',cursive}
+.foot h3{font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin:0 0 12px}
+.foot ul{list-style:none;margin:0;padding:0;line-height:2}
+.foot button{border:1px solid currentColor;border-radius:30px;padding:11px 20px;font-size:13px;color:inherit}
+.foot :focus-visible{outline-color:#efe5c9}
+@media print{.foot,.faq{display:none}}
+.how{padding:80px 24px;background:#161616;color:#efe5c9;text-align:center}
+.how[hidden],.faq[hidden]{display:none}
+.how h2{font-size:clamp(28px,4vw,46px);line-height:1.15;margin:0 0 12px}
+.how>p{margin:0 auto;max-width:52ch;color:inherit;opacity:.7}
+.how ol{position:relative;list-style:none;max-width:1100px;margin:56px auto 40px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.how ol::before{content:"";position:absolute;left:12%;right:12%;top:22px;border-top:1px solid rgba(201,147,43,.6)}
+.how li{position:relative;z-index:1;margin-top:22px;padding:44px 20px 28px;border-radius:24px;background:#242321}
+.how b{position:absolute;top:-22px;left:50%;transform:translateX(-50%);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#c9932b;color:#161616;font-size:15px;font-weight:700}
+.how li svg{width:34px;height:34px;fill:none;stroke:#c9932b;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.how h3{font-size:17px;font-weight:600;margin:14px 0 8px}
+.how li p{margin:0;font-size:14px;line-height:1.6;opacity:.7}
+.how .how-go{display:block;margin:0 auto;width:max-content;padding-left:34px;padding-right:34px;background:#efe5c9;color:#161616}
+.faq{padding:64px 24px 80px;background:var(--paper)}
+.faq h2{font-size:clamp(24px,3vw,34px);font-weight:400;text-align:center;margin:0 0 32px}
+.faq details{max-width:720px;margin:0 auto 10px;border-radius:26px;background:var(--bg);transition:background .25s}
+.faq details[open]{background:#fff}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 26px;font-size:16px;text-decoration:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-weight:300;font-size:22px;line-height:1;transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0;padding:0 26px 20px;font-size:14px;line-height:1.7;color:var(--muted);animation:answer .35s ease-out}
+@keyframes answer{from{opacity:0;transform:translateY(-6px)}}
+@media (max-width:900px){.how ol{grid-template-columns:1fr 1fr;row-gap:30px}.how ol::before{display:none}}
+@media (max-width:600px){.how{padding:56px 16px}.how ol{grid-template-columns:1fr;max-width:420px;row-gap:24px}.how ol::before{display:block;left:50%;right:auto;top:22px;bottom:40px;border-top:0;border-left:1px solid rgba(201,147,43,.6)}.faq{padding:48px 16px 64px}}
+@media (prefers-reduced-motion:reduce){.faq details p{animation:none}.faq summary::after{transition:none}}
+.tools{display:flex;gap:4px;margin-left:8px}
+.tools button{position:relative;display:flex;align-items:center;gap:6px;min-width:40px;height:40px;justify-content:center;font-size:13px;padding:0 6px}
+.tools svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+#bag-n{position:absolute;top:2px;right:0;min-width:17px;height:17px;border-radius:9px;background:var(--ink);color:#fff;font-size:10px;line-height:17px;text-align:center}
+#bag-n[hidden]{display:none}
+header nav{margin-left:auto}
+.sheet{border:0;padding:28px;width:min(380px,92vw);background:var(--paper);color:var(--ink)}
+.sheet::backdrop{background:rgba(0,0,0,.45)}
+.sheet label{display:block;font-size:12px;margin-top:14px}.sheet label input{display:block;width:100%;margin-top:6px}
+.sheet .cta{margin-top:18px}
+.sheet .close{display:block;margin:12px auto 0;text-decoration:underline;font-size:13px}
+.small{font-size:11px}
+.side{margin:0 0 0 auto;height:100dvh;max-height:100dvh}
+.side .pieces button{text-decoration:underline;font-size:12px}
+@media (max-width:600px){header nav a[href="#drop"],#user-name{display:none}header{gap:6px}}
+.colors{display:grid;gap:8px;margin-top:20px}
+.colors button{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:30px;text-align:left}
+.colors button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.colors i{width:20px;height:20px;border-radius:50%}
+.colors button{position:relative;overflow:hidden}
+.colors span{margin-left:auto;font-size:13px;font-variant-numeric:tabular-nums}
+.colors u{position:absolute;left:0;bottom:0;height:3px;opacity:.85}
+.buy .cta:disabled{opacity:.55;cursor:default}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;height:calc(100svh - 68px);min-height:520px;background:#161616;color:#efe5c9}
+.hero img{display:block;height:100%;width:auto;aspect-ratio:1122/1402;max-width:62vw;object-fit:cover;min-height:0}
+.hero-copy{align-self:center;padding:32px clamp(20px,5vw,72px)}
+.hero{grid-template-columns:minmax(340px,1fr) auto}
+.hero-copy{min-width:0}
+.hero-copy h1 .script{font-size:clamp(52px,5.2vw,110px)}
+header .brand{white-space:nowrap}
+@media (max-width:480px){header .brand{font-size:26px}header nav{white-space:nowrap}nav a{margin-left:9px;font-size:11px}}
+.hero-copy button{border:1px solid currentColor;border-radius:30px;padding:13px 28px;font-size:13px}
+.hero-copy button:hover{background:#efe5c9;color:#161616}
+.hero :focus-visible{outline-color:#efe5c9}
+@media (max-width:800px){
+ .hero{display:flex;flex-direction:column-reverse;height:auto}
+ .hero img{width:100%;height:auto;max-width:none}
+ .hero-copy{padding:24px 16px 32px}
+}
+.views{position:absolute;right:16px;top:50%;z-index:2000;display:flex;flex-direction:column;gap:8px}
+.views button{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--paper);border:1px solid var(--line)}
+.views button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.views button:disabled{opacity:.35;cursor:default}
+.views svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.item img,#fig img{object-fit:cover!important}
+.item img+svg,.item .hook{display:none}
+.stage.hanger .item img{display:none}
+.stage.hanger .item img+svg,.stage.hanger .item svg{display:block;left:0;top:28%;width:100%}
+.stage.hanger .item .hook,#fig .hook{display:inline}
+.see{align-self:center;border:1px solid var(--ink);border-radius:30px;padding:9px 20px;margin-bottom:8px;font-size:12px}
+#look{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:16px;background:var(--bg);color:var(--ink)}
+#look[open]{display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:8px}.bar h2{margin:0 auto 0 0}.bar button{min-height:44px;padding:0 10px;font-size:13px}
+.view{flex:1;min-height:0;display:grid;place-items:center;overflow:hidden;container-type:size;cursor:zoom-in;touch-action:none;user-select:none}
+.view.zoomed{cursor:zoom-out}
+.fig{position:relative;height:min(100cqh,100cqw / var(--ratio));aspect-ratio:var(--ratio);transition:transform .5s var(--ease)}
+.zoomed .fig{transform:scale(2.6)}
+.fig img,.fig svg{display:block;width:100%;height:100%;object-fit:contain}
+.pin{position:absolute;width:28px;height:28px;margin:-14px;padding:0;border-radius:50%;background:rgb(255 255 255/.9);color:#1d1a16;font-size:12px;font-weight:700;box-shadow:0 4px 12px rgb(0 0 0/.35);transition:transform .5s var(--ease)}
+.zoomed .pin{transform:scale(.385)}
+#tip{text-align:center;margin:10px 0 0}
+
+@media (max-width:800px){
+ header{padding:0 16px;gap:8px}nav a{margin-left:12px;font-size:12px}
+ .drop{display:block;height:auto}.left{height:70svh;min-height:480px}
+ .intro{padding:20px 16px 0}aside{border-left:0;border-radius:20px 20px 0 0;display:block}
+ .info{overflow:visible;padding:24px 16px 16px}.buy{position:sticky;bottom:0;padding:12px 16px}
+}
+/* Proporciones en pantallas anchas */
+@media (min-width:801px){
+.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.hero-media{width:100%;height:100%;aspect-ratio:auto;max-width:none}
+.hero .hero-media .s1{object-position:50% 0;transform-origin:50% 0;transform:scale(1);transition:opacity 1s,transform 0s 1s}
+.hero .hero-media .s1.on{transform:scale(1.08);transition:opacity 1s,transform 7.5s ease-out}
+.hero .hero-media .s2.on{object-position:50% 36%}
+.hero-copy{justify-self:center}
+.hero-copy h1 .script{font-size:clamp(72px,8.5vw,150px)}
+.hero-copy h1 .drop-name{font-size:16px;letter-spacing:7px;margin-top:10px}
+.hero-copy p{font-size:19px;max-width:30ch;margin:20px 0 28px}
+.drop{height:100svh}
+.intro{position:absolute;top:0;left:0;z-index:2000;pointer-events:none}
+.stage{margin-top:16px}
+}
+@media (min-width:801px) and (prefers-reduced-motion:reduce){.hero .hero-media .s1,.hero .hero-media .s1.on{transition:none;transform:none}}
+header nav{gap:4px}
+header nav>a,header nav .menu summary{margin:0;padding:8px 16px;border-radius:30px;text-decoration:none;transition:background .25s,color .25s}
+header nav>a:hover,header nav .menu summary:hover{background:var(--paper)}
+header nav>a[aria-current=page],header nav .menu:has([aria-current=page]) summary{background:var(--ink);color:#fff;animation:bubble .45s cubic-bezier(.3,1.7,.5,1)}
+.menu div a[aria-current=page]{background:var(--ink);color:#fff}
+@keyframes bubble{from{transform:scale(.7)}}
+@media (max-width:800px){header nav{gap:0}header nav>a,header nav .menu summary{padding:6px 8px}}
+@media (max-width:430px){header{padding:0 10px}header .brand{font-size:22px}header nav>a,header nav .menu summary{padding:6px 5px;font-size:10.5px}}
+@media (prefers-reduced-motion:reduce){header nav *{animation:none!important}}
+.hero{position:relative}
+.hero-down{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:4px;color:#efe5c9;font-size:11px;letter-spacing:4px;text-transform:uppercase;padding:10px 20px 8px;border-radius:30px;background:rgba(22,22,22,.85)}
+.hero-down svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(-3px);opacity:.5}50%{transform:translateY(4px);opacity:1}}
+@media (max-width:800px){.hero .hero-copy{padding-bottom:84px}}
+@media (prefers-reduced-motion:reduce){.hero-down svg{animation:none}}
+.ig{padding:72px 24px;background:var(--bg)}
+.ig[hidden]{display:none}
+.ig-head{display:flex;justify-content:center;align-items:center;gap:14px;margin-bottom:28px}
+.ig-head h2{margin:0;font-size:20px;font-weight:600}.ig-head p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.ig-avatar{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#161616;color:#efe5c9}
+.ig-avatar svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.5}
+.ig-grid{list-style:none;margin:0 auto;padding:0;max-width:1100px;display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.ig-grid button{position:relative;display:block;width:100%;aspect-ratio:4/5;padding:0;border-radius:16px;overflow:hidden;background:var(--paper);cursor:pointer}
+.ig-grid img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 25%;transition:transform .5s}
+.ig-grid .whole img{object-fit:contain;padding:8px;box-sizing:border-box}
+.ig-grid span{position:absolute;inset:0;display:grid;place-items:center;padding:12px;background:rgba(22,22,22,.65);color:#fff;font-size:13px;line-height:1.4;opacity:0;transition:opacity .25s}
+.ig-grid button:hover img{transform:scale(1.05)}
+.ig-grid button:hover span,.ig-grid button:focus-visible span{opacity:1}
+#ig-view{width:min(460px,calc(100vw - 32px));padding:16px;box-sizing:border-box}
+#ig-view img{display:block;width:100%;max-height:70vh;object-fit:contain;border-radius:16px;background:var(--bg)}
+#ig-view p{margin:14px 4px 0;font-size:14px}
+@media (max-width:900px){.ig-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:600px){.ig{padding:48px 12px}.ig-grid{gap:4px}.ig-grid button{border-radius:10px}}
+@media print{.ig{display:none}}
+/* Celular: letra de 12px como mínimo y zonas de toque de 40px */
+@media (max-width:800px){
+.label,.co-cover .label,.co-ref p.label,.info .label,.ph p.label,.note,.foot h3,.foot p.small,#msg small,.hero-down{font-size:12px!important}
+.hero-nav button{min-width:40px;height:40px;font-size:12px}
+#reset,#regret{min-height:40px}
+#see{min-height:40px}
+.info .qr-link{display:flex;align-items:center;min-height:40px}
+.info details summary{display:list-item;padding:12px 0;min-height:16px}
+p a,.co-ref a{display:inline-flex;align-items:center;min-height:40px}
+}
+@media (max-width:600px){
+header{height:auto;flex-wrap:wrap;padding:6px 12px 8px;row-gap:2px}
+header .brand{display:flex;align-items:center;min-height:44px;font-size:28px}
+header nav{order:3;width:100%;margin:0;justify-content:space-between}
+header .tools{margin-left:auto}
+header nav>a,header nav .menu summary{display:flex;align-items:center;min-height:40px;padding:0 12px;font-size:13px}
+.menu div{left:0;right:auto}
+.menu div a{display:flex;align-items:center;min-height:40px;font-size:13px}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#drop">Por Lote</a>
+  <nav><details class="menu"><summary>Productos</summary><div><a href="#remeras">Remeras</a><a href="#gorras">Gorras</a></div></details><a href="#escanear">Escanear</a><a href="#comunidad">Comunidad</a><a href="#puntos">Mis puntos</a></nav>
+  <div class="tools">
+    <button id="user" aria-label="Mi cuenta"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span id="user-name"></span></button>
+    <button id="bag" aria-label="Carrito"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span id="bag-n" hidden></span></button>
+  </div>
+</header>
+
+<section id="hero" class="hero">
+  <div class="hero-copy">
+    <h1><span class="script">Por Lote</span><span class="drop-name">Drop 001</span></h1>
+    <p>Ropa que sale por tandas. Cada lote tiene su código.</p>
+    <button id="go-drop">Ver el drop</button>
+  </div>
+  <div class="hero-media" id="slides">
+    <img class="s1 on" src="hero.webp" alt="Modelo sentado sobre el asfalto junto a una remera verde oliva de Por Lote">
+    <img class="s2" src="hero-2.webp" alt="Modelo cruzando la calle delante de una remera blanca gigante con la frase Hecho por lote">
+    <div class="hero-nav">
+      <button type="button" data-slide="0" aria-label="Foto 1" aria-current="true"><i></i></button>
+      <button type="button" data-slide="1" aria-label="Foto 2" aria-current="false"><i></i></button>
+      <button type="button" id="hero-play" aria-label="Pausar las fotos">❚❚</button>
+    </div>
+  </div>
+  <button type="button" class="hero-down" id="hero-down">Productos<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+</section>
+
+<main id="drop" class="drop">
+  <section class="left">
+    <div class="intro">
+      <h2>Productos destacados</h2>
+      <p class="muted">Elegí uno y miralo de cerca.</p>
+    </div>
+    <div class="stage" id="stage" tabindex="0" role="region" aria-label="Lotes. Usá las flechas o deslizá"></div>
+    <div class="views" id="views" role="group" aria-label="Vista de la prenda">
+      <button id="v-body" aria-label="Cuerpo entero" title="Cuerpo entero"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2.5"/><path d="M8 9h8l1.5 6H16l-.5-3v10h-2.5v-6h-2v6H8.500V12L8 15H6.500z"/></svg></button>
+      <button id="v-hanger" aria-label="Solo la remera" title="Solo la remera"><svg viewBox="0 0 24 24"><path d="M12 9V8c0-1.5 2.500-1.500 2.500-3.500a2.500 2.500 0 0 0-5 0M12 9l9.500 7.500c.8.600.4 2-.700 2H3.200c-1.100 0-1.500-1.400-.700-2z"/></svg></button>
+      <button id="v-turn" aria-label="Ver la espalda" title="Frente / espalda"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.500-5.800M18 2.500v4h-4"/></svg></button>
+    </div>
+    <button class="see" id="see">Ver de cerca</button>
+    <div class="controls">
+      <button class="icon" id="prev" aria-label="Anterior">←</button>
+      <div class="ticks" id="ticks"></div>
+      <button class="icon" id="auto" aria-label="Reproducción automática"></button>
+      <button class="icon" id="next" aria-label="Siguiente">→</button>
+    </div>
+  </section>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+
+<section id="how" class="how" aria-labelledby="how-title">
+  <h2 id="how-title">Cada compra te da algo más.</h2>
+  <p class="muted">Producimos en tandas, según los pedidos, y cada prenda trae su propio código.</p>
+  <ol>
+    <li><b>1</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><h3>Elegís tu producto</h3><p>Lo sumás al carrito en preventa.</p></li>
+    <li><b>2</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h3v3h-3zM20 14v6h-6"/></svg><h3>Escaneás el código</h3><p>El QR de tu prenda te da la bienvenida y suma puntos.</p></li>
+    <li><b>3</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.9l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z"/></svg><h3>Juntás puntos</h3><p>Por comprar, escanear, subir tu foto y votar. Con 100 tenés un descuento.</p></li>
+    <li><b>4</b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/></svg><h3>Elegís lo que viene</h3><p>Votás el próximo color. El que gana, se produce.</p></li>
+  </ol>
+  <button type="button" class="cta how-go" id="how-go">Ver los productos</button>
+</section>
+
+<main id="gorras" class="page" hidden>
+  <h2>Gorras</h2>
+  <p>Próximamente. Todavía estamos diseñando la primera tanda.</p>
+  <p><a href="#remeras">Ver remeras →</a></p>
+</main>
+
+<main id="escanear" class="scanpage" hidden>
+  <div>
+    <h1>Escaneá el QR de tu remera y sumá puntos.</h1>
+    <ol class="ph-steps">
+      <li><button type="button" data-ph="0" aria-current="true"><b>Escaneás</b><span>Con la cámara del celular, sin descargar nada.</span></button></li>
+      <li><button type="button" data-ph="1" aria-current="false"><b>Sumás 20 puntos</b><span>Es la bienvenida, la primera vez, y conocés tu lote.</span></button></li>
+      <li><button type="button" data-ph="2" aria-current="false"><b>Llegás a 100</b><span>Con compras, foto y voto. Se activa tu descuento.</span></button></li>
+    </ol>
+    <form id="scan" class="card">
+      <p class="muted">¿No podés escanear? Ingresá el código de tu lote.</p>
+      <input class="field" id="code" placeholder="PL001-L02" aria-label="Código del lote" autocomplete="off">
+      <button class="cta">Ver mi lote</button>
+    </form>
+    <div id="result" class="card" hidden></div>
+  </div>
+  <div class="phone" aria-live="off">
+    <div class="ph on">
+      <p class="brand ph-brand">Por Lote</p>
+      <p class="label">Cámara</p>
+      <div class="ph-cam"><img src="lote-002-solo.webp" alt="Remera verde oliva con su código QR"><div class="ph-qr" id="ph-qr"></div></div>
+      <p>Apuntá al QR de tu remera</p>
+    </div>
+    <div class="ph">
+      <p class="brand ph-brand">Por Lote</p>
+      <p class="label">Lote 002 · Verde oliva</p>
+      <p class="ph-title">¡Bienvenido a Por Lote!</p>
+      <p class="ph-big">+20</p>
+      <p>puntos en tu cuenta</p>
+      <div class="meter"><b style="width:20%"></b></div>
+      <p class="muted">20 de 100</p>
+    </div>
+    <div class="ph">
+      <p class="brand ph-brand">Por Lote</p>
+      <svg class="ph-bell" viewBox="0 0 24 24" role="img" aria-label="Notificación nueva"><g class="swing" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></g><circle class="dot" cx="18" cy="6" r="3.5" fill="#c9932b"/></svg>
+      <svg class="ph-lock" viewBox="0 0 48 56" aria-hidden="true"><path class="shackle" d="M13 27V16a11 11 0 0 1 22 0v11" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><rect x="6" y="26" width="36" height="28" rx="7" fill="currentColor"/><circle cx="24" cy="38" r="4" fill="#c9932b"/><path d="M24 40v7" stroke="#c9932b" stroke-width="3" stroke-linecap="round"/></svg>
+      <p class="label">Mis puntos</p>
+      <p class="ph-title">Descuento desbloqueado</p>
+      <p class="ph-big">100</p>
+      <p>para usar en tu próximo lote</p>
+      <div class="meter"><b style="width:100%"></b></div>
+      <p class="muted">Valor del descuento: a completar</p>
+    </div>
+  </div>
+</main>
+
+<main id="puntos" class="points" hidden>
+  <div class="pt-head">
+    <h1>Mis puntos.</h1>
+    <p id="who"></p>
+  </div>
+  <section class="pt-score" aria-label="Tu puntaje">
+    <div class="pt-ring" id="ring"><div><span id="score">0</span><small>de 100</small></div></div>
+    <p class="pt-reward" id="reward"></p>
+    <p class="pt-sub" id="reward-sub"></p>
+    <button class="cta" id="join">Crear mi cuenta</button>
+  </section>
+  <section class="card pt-log">
+    <h2>Movimientos</h2>
+    <ul id="log"></ul>
+  </section>
+  <section class="card pt-ways">
+    <h2>Cómo sumar</h2>
+    <ul id="ways"></ul>
+    <button class="cta" id="photo">Simular foto compartida</button>
+    <button id="reset" class="muted">Reiniciar la demo</button>
+  </section>
+</main>
+
+<dialog id="post" class="sheet" aria-labelledby="post-title">
+  <button type="button" class="post-close" id="post-close">Cerrar ✕</button>
+  <div class="post-hero">
+  <img id="post-img" alt="">
+  <div class="co-cover">
+  <p class="label" id="post-tag"></p>
+  <h2 id="post-title"></h2>
+  </div>
+  </div>
+  <div id="post-body"></div>
+  <h3>Comentarios</h3>
+  <ul id="post-list"></ul>
+  <form id="post-form">
+    <input class="field" id="post-text" maxlength="200" placeholder="Escribí tu comentario" aria-label="Tu comentario" autocomplete="off">
+    <button class="cta">Comentar</button>
+  </form>
+  <p class="muted post-note">Demo: tu comentario se guarda solo en este navegador.</p>
+</dialog>
+
+<dialog id="account" class="sheet" aria-labelledby="account-title">
+  <form id="signup">
+    <h2 id="account-title">Creá tu cuenta</h2>
+    <p class="muted">En tu cuenta se juntan los puntos de cada lote.</p>
+    <label>Nombre<input class="field" id="f-name" required autocomplete="off"></label>
+    <label>Email<input class="field" id="f-mail" type="email" required autocomplete="off"></label>
+    <button class="cta">Crear mi cuenta</button>
+    <button type="button" class="close">Ahora no</button>
+    <p class="muted small">Demo: los datos quedan solo en este navegador.</p>
+  </form>
+</dialog>
+<dialog id="cart" class="sheet side" aria-labelledby="cart-title">
+  <h2 id="cart-title">Tu carrito</h2>
+  <ul id="cart-list" class="pieces"></ul>
+  <p class="muted" id="cart-msg" role="status"></p>
+  <button class="cta" id="order">Confirmar pedido</button>
+  <button type="button" class="close">Seguir mirando</button>
+</dialog>
+<dialog id="look" aria-labelledby="look-name">
+  <div class="bar"><h2 id="look-name"></h2><button id="zoom" aria-pressed="false">Acercar</button><button id="close">Cerrar ✕</button></div>
+  <div class="view" id="view"><div class="fig" id="fig"></div></div>
+  <p class="muted" id="tip" role="status"></p>
+</dialog>
+
+<main id="comunidad" class="community" hidden>
+  <div class="co-head">
+    <h1>Comunidad.</h1>
+    <p class="muted">Los lotes en la calle. Arrastrá para girar.</p>
+  </div>
+  <div class="co-stage" id="co-stage" tabindex="0" aria-label="Fotos de los lotes. Usá las flechas">
+    <ul id="co-track">
+      <li><figure><img src="lote-002-calle.webp" alt="Remera verde oliva cruzando la calle" draggable="false"><figcaption>Lote 002 · En la calle</figcaption></figure></li>
+      <li><figure><img src="hero.webp" alt="Modelo sentado en el asfalto con la remera verde oliva" draggable="false"><figcaption>Lote 002 · Verde oliva</figcaption></figure></li>
+      <li><figure><img src="hero-2.webp" alt="Espalda de la remera blanco hueso en la calle" draggable="false"><figcaption>Hecho por lote</figcaption></figure></li>
+    </ul>
+  </div>
+  <div class="co-arrows">
+    <button type="button" id="co-prev" aria-label="Foto anterior">←</button>
+    <button type="button" id="co-next" aria-label="Foto siguiente">→</button>
+  </div>
+  <section class="co-blog" aria-labelledby="co-blog-title">
+    <h2 id="co-blog-title">Blog y novedades.</h2>
+    <p class="muted">Notas de ejemplo para mostrar cómo se vería.</p>
+    <div class="co-posts" id="co-posts"></div>
+  </section>
+  <section class="co-ref" aria-labelledby="co-ref-title">
+    <p class="label">Afiliados</p>
+    <p class="co-big" aria-hidden="true">15%</p>
+    <h2 id="co-ref-title">Compartí tu link y ganá hasta un 15%.</h2>
+    <p class="co-lead">Si alguien compra a través de tu link, podés llevarte hasta un 15% de esa venta. Sin stock y sin envíos: vos recomendás, nosotros nos ocupamos del resto.</p>
+    <ol class="co-steps">
+      <li><b>Creá tu cuenta</b><span>Te damos un link propio, único para vos.</span></li>
+      <li><b>Compartilo</b><span>Por WhatsApp, Instagram, TikTok o donde esté tu gente.</span></li>
+      <li><b>Alguien compra</b><span>Si entra con tu link y compra, la venta queda a tu nombre.</span></li>
+      <li><b>Ganás</b><span>Te llevás hasta un 15% de esa compra.</span></li>
+    </ol>
+    <div class="co-act">
+      <div id="ref-box" hidden>
+        <div class="co-link">
+          <input class="field" id="ref-link" readonly aria-label="Tu link de afiliado">
+          <button type="button" class="cta" id="ref-copy">Copiar link</button>
+        </div>
+        <a class="co-wa" id="ref-wa" target="_blank" rel="noopener">Compartir por WhatsApp →</a>
+        <p id="ref-msg" role="status"></p>
+      </div>
+      <button type="button" class="cta" id="ref-join">Crear mi cuenta y tener mi link</button>
+    </div>
+    <p class="co-note">A definir: de qué depende el porcentaje, cuándo y cómo se paga y cuánto dura el link. Demo: el link es de ejemplo y todavía no registra ventas.</p>
+  </section>
+</main>
+
+<main id="etiquetas" class="page" hidden>
+  <h1>Etiquetas.</h1>
+  <p class="muted noprint">Para producción. El QR sale a 3 × 3 cm si imprimís al 100%. La dirección es provisoria: no imprimas la tirada hasta tener el dominio.</p>
+  <button class="cta noprint" id="print">Imprimir</button>
+  <div id="labels"></div>
+</main>
+
+<section id="faq" class="faq" aria-labelledby="faq-title">
+  <h2 id="faq-title">Preguntas frecuentes</h2>
+  <details><summary>¿Cómo sumo puntos?</summary><p>Con cada compra (40), al escanear tu código por primera vez (20), al subir tu foto (10) y al votar (10). Son valores de ejemplo.</p></details>
+  <details><summary>¿Qué gano con los puntos?</summary><p>Con 100 puntos tenés un descuento para tu próximo lote. Valor del descuento: a completar.</p></details>
+  <details><summary>¿Los puntos vencen?</summary><p>A completar.</p></details>
+  <details><summary>¿Cuándo llega mi remera?</summary><p>Es una preventa: cada lote se produce según los pedidos. Plazo de entrega: a completar.</p></details>
+  <details><summary>¿Cuándo cierra la votación?</summary><p>Fecha de cierre: a completar.</p></details>
+</section>
+
+<section id="ig" class="ig" aria-labelledby="ig-title">
+  <div class="ig-head">
+    <span class="ig-avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg></span>
+    <div>
+      <h2 id="ig-title">@porlote.ejemplo</h2>
+      <p>Cuenta de ejemplo: todavía no existe.</p>
+    </div>
+  </div>
+  <ul class="ig-grid">
+    <li><button type="button" data-text="Lote 002 en la calle."><img src="lote-002-calle.webp" alt="Lote 002 en la calle." loading="lazy"><span>Lote 002 en la calle.</span></button></li>
+    <li><button type="button" data-text="Hecho por lote."><img src="hero-2.webp" alt="Hecho por lote." loading="lazy"><span>Hecho por lote.</span></button></li>
+    <li><button type="button" data-text="Verde oliva sobre asfalto. Drop 001."><img src="hero.webp" alt="Verde oliva sobre asfalto. Drop 001." loading="lazy"><span>Verde oliva sobre asfalto. Drop 001.</span></button></li>
+    <li class="whole"><button type="button" data-text="Lote 003, de espalda."><img src="lote-003-espalda.webp" alt="Lote 003, de espalda." loading="lazy"><span>Lote 003, de espalda.</span></button></li>
+    <li class="whole"><button type="button" data-text="Lote 004, marrón chocolate."><img src="lote-004-frente.webp" alt="Lote 004, marrón chocolate." loading="lazy"><span>Lote 004, marrón chocolate.</span></button></li>
+    <li class="whole"><button type="button" data-text="La remera del Lote 002."><img src="lote-002-solo.webp" alt="La remera del Lote 002." loading="lazy"><span>La remera del Lote 002.</span></button></li>
+  </ul>
+</section>
+
+<dialog id="ig-view" class="sheet" aria-label="Publicación">
+  <button type="button" class="post-close" id="ig-close">Cerrar ✕</button>
+  <img id="ig-img" alt="">
+  <p><b>porlote.ejemplo</b> <span id="ig-text"></span></p>
+</dialog>
+
+<footer class="foot">
+  <div><span class="script">Por Lote</span><p>Buenos Aires · 100% online</p></div>
+  <div><h3>Contacto</h3>
+    <ul>
+      <li>Instagram: @porlote.ejemplo</li>
+      <li>WhatsApp: +54 9 11 0000-0000</li>
+      <li>Email: hola@porlote.example</li>
+    </ul>
+    <p class="small">Datos de ejemplo: estas cuentas todavía no existen.</p>
+  </div>
+  <div><h3>Compras</h3>
+    <button type="button" id="regret">Botón de arrepentimiento</button>
+  </div>
+</footer>
+<dialog id="regret-box" class="sheet" aria-labelledby="regret-title">
+  <h2 id="regret-title">Botón de arrepentimiento</h2>
+  <p>Todavía no funciona: esto es una demo y no hay compras reales.</p>
+  <p class="muted">En la tienda real, acá se pide cancelar una compra online dentro de los 10 días.</p>
+  <button type="button" class="close">Cerrar</button>
+</dialog>
+<p class="note">Demo: la cuenta, los puntos y la lista de espera se guardan solo en este navegador. Los valores de puntos son de ejemplo.</p>
+
+<script>
+const $ = s => document.querySelector(s);
+const lots = [
+  {name:'Lote 002', photo:'lote-002.webp', solo:'lote-002-solo.webp', script:true, color:'Verde oliva', print:'Crema', shirt:'#5d613e', ink:'#efe5c9', code:'PL001-L02'},
+  {name:'Lote 003', photo:'lote-003-frente.webp', photoBack:'lote-003-espalda.webp', back:false,color:'Blanco hueso', print:'Negra', shirt:'#efece2', ink:'#141414', code:'PL001-L03'},
+  {name:'Lote 004', photo:'lote-004-frente.webp', photoBack:'lote-004-espalda.webp', back:false, mini:true,color:'Marrón chocolate', print:'Mostaza', shirt:'#4a2e22', ink:'#d9b430', code:'PL001-L04'},
+  {name:'Lote 005', soon:true, photo:'lote-005.webp', shirt:'#c3bcae', ink:'#6f685c'}
+];
+
+// Code 128 B: un código de barras real, legible por cualquier lector
+const P = ('212222 222122 222221 121223 121322 131222 122213 122312 132212 221213 221312 231212 112232 122132 122231 113222 123122 123221 223211 221132 221231 213212 223112 312131 311222 321122 321221 312212 322112 322211 212123 212321 232121 111323 131123 131321 112313 132113 132311 211313 231113 231311 112133 112331 132131 113123 113321 133121 313121 211331 231131 213113 213311 213131 311123 311321 331121 312113 312311 332111 314111 221411 431111 111224 111422 121124 121421 141122 141221 112214 112412 122114 122411 142112 142211 241211 221114 413111 241112 134111 111242 121142 121241 114212 124112 124211 411212 421112 421211 212141 214121 412121 111143 111341 131141 114113 114311 411113 411311 113141 114131 311141 411131 211412 211214 211232 2331112').split(' ');
+function bars(text){
+  const v = [...text].map(c => c.charCodeAt(0) - 32);
+  const check = v.reduce((s, x, i) => s + x * (i + 1), 104) % 103;
+  let x = 10, r = '';
+  [104, ...v, check, 106].forEach(n => [...P[n]].forEach((w, i) => {
+    if (i % 2 === 0) r += `<rect x="${x}" width="${w}" height="40"/>`;
+    x += +w;
+  }));
+  return {w: x + 10, r};
+}
+const barcode = c => { const b = bars(c); return `<svg class="barcode" viewBox="0 0 ${b.w} 40" preserveAspectRatio="none" role="img" aria-label="Código de barras ${c}">${b.r}</svg><p class="code">${c}</p>`; };
+
+// QR versión 3, corrección M, máscara 0 (hasta 42 caracteres)
+const SITE = 'https://porlote.example/'; // cambiar por el dominio real antes de imprimir
+function qr(text){
+  const EXP = [], LOG = [];
+  for (let i = 0, x = 1; i < 255; i++){ EXP[i] = x; LOG[x] = i; x <<= 1; if (x > 255) x ^= 0x11d; }
+  const mul = (a, b) => a && b ? EXP[(LOG[a] + LOG[b]) % 255] : 0;
+  let gen = [1];
+  for (let i = 0; i < 26; i++) gen = [...gen, 0].map((c, j) => c ^ (j ? mul(gen[j - 1], EXP[i]) : 0));
+  let bits = '0100' + text.length.toString(2).padStart(8, '0') + [...text].map(c => c.charCodeAt(0).toString(2).padStart(8, '0')).join('') + '0000';
+  const data = bits.match(/.{8}/g).map(b => parseInt(b, 2));
+  for (let p = 236; data.length < 44; p ^= 236 ^ 17) data.push(p);
+  const ecc = Array(26).fill(0);
+  data.forEach(d => { const f = d ^ ecc.shift(); ecc.push(0); ecc.forEach((_, i) => ecc[i] ^= mul(gen[i + 1], f)); });
+  bits = [...data, ...ecc].map(b => b.toString(2).padStart(8, '0')).join('');
+
+  const N = 29, m = Array.from({length:N}, () => Array(N));
+  const set = (x, y, v) => { if (x >= 0 && y >= 0 && x < N && y < N) m[y][x] = v ? 1 : 0; };
+  const square = (cx, cy, r, light) => { for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) set(cx + x, cy + y, !light.includes(Math.max(Math.abs(x), Math.abs(y)))); };
+  for (let i = 0; i < N; i++){ set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+  square(3, 3, 4, [2, 4]); square(N - 4, 3, 4, [2, 4]); square(3, N - 4, 4, [2, 4]); square(22, 22, 2, [1]);
+  const F = 0x5412, f = i => (F >> i) & 1;
+  for (let i = 0; i < 6; i++) set(8, i, f(i));
+  set(8, 7, f(6)); set(8, 8, f(7)); set(7, 8, f(8));
+  for (let i = 9; i < 15; i++) set(14 - i, 8, f(i));
+  for (let i = 0; i < 8; i++) set(N - 1 - i, 8, f(i));
+  for (let i = 8; i < 15; i++) set(8, N - 15 + i, f(i));
+  set(8, N - 8, 1);
+  let k = 0, up = true;
+  for (let x = N - 1; x > 0; x -= 2, up = !up){
+    if (x === 6) x--;
+    for (let j = 0; j < N; j++){
+      const y = up ? N - 1 - j : j;
+      for (const c of [x, x - 1]) if (m[y][c] === undefined) m[y][c] = +(bits[k++] || 0) ^ +((c + y) % 2 === 0);
+    }
+  }
+  const d = m.flatMap((row, y) => row.map((v, x) => v ? `M${x + 4} ${y + 4}h1v1h-1z` : '')).join('');
+  return `<svg class="qr" viewBox="0 0 37 37" shape-rendering="crispEdges" role="img" aria-label="QR: ${text}"><rect width="37" height="37" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
+}
+
+function shirt(l){
+  let mark = `<text x="200" y="215" text-anchor="middle" font-size="110" style="font-family:Moontime,'Segoe Script',cursive">?</text>
+    <text x="200" y="260" text-anchor="middle" font-size="16" font-weight="700" letter-spacing="3">LO ELEGÍS VOS</text>`;
+  if (!l.soon){
+    const b = bars(l.code);
+    mark = `<g transform="translate(160 138) scale(${80 / b.w} .9)">${b.r}</g>
+      <text x="200" y="190" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="2.5">POR LOTE</text>
+      <rect x="276" y="364" width="24" height="24" fill="#fff"/><path fill="#000" d="M279 367h7v7h-7zM290 367h7v7h-7zM279 378h7v7h-7zM289 377h4v4h-4zM293 381h4v4h-4z"/>`;
+  }
+  if (l.script){
+    const b = bars(l.code);
+    mark = `<text x="196" y="154" text-anchor="middle" font-size="42" style="font-family:Moontime,'Segoe Script',cursive">Por Lote</text>
+      <path d="M272 154 L304 149"stroke="${l.ink}" stroke-width="1.5"/>
+      <text x="200" y="178" text-anchor="middle" font-size="10" font-weight="700" letter-spacing="3">DROP 001</text>
+      <g transform="translate(30 150) rotate(28)"><g transform="scale(${40 / b.w} .45)">${b.r}</g><text x="20" y="28" text-anchor="middle" font-size="7" font-weight="700">LOTE 002</text></g>
+      <text transform="translate(108 244) rotate(90)" font-size="8" font-weight="700" letter-spacing="1">POR LOTE · BUENOS AIRES</text>
+      <rect x="276" y="364" width="24" height="24" fill="#fff"/><path fill="#000" d="M279 367h7v7h-7zM290 367h7v7h-7zM279 378h7v7h-7zM289 377h4v4h-4zM293 381h4v4h-4z"/>`;
+  }
+  if (l.photoBack){
+    mark = !l.back
+      ? `<text x="252" y="128" text-anchor="middle" font-size="20" style="font-family:Moontime,'Segoe Script',cursive">Por Lote</text>
+         <text x="252" y="141" text-anchor="middle" font-size="7" font-weight="700" letter-spacing="2">DROP 001</text>`
+      : `<text x="112" y="150" font-size="54" style="font-family:Moontime,'Segoe Script',cursive">H</text>
+      <text x="148" y="148" font-size="34" font-weight="700" letter-spacing="-1">echo</text>
+      <text x="152" y="178" font-size="34" font-weight="700" letter-spacing="-1">por lote</text>
+      <text x="200" y="318" text-anchor="middle" font-size="7">Escaneá y sumá puntos.</text>
+      <text x="200" y="328" text-anchor="middle" font-size="7">Drop 001 · Lote 003 · Buenos Aires</text>
+      <path d="M190 338h7v7h-7zM203 338h7v7h-7zM190 351h7v7h-7zM200 348h5v5h-5zM205 353h5v5h-5z"/>`;
+  }
+  if (l.mini) mark = l.back
+    ? `<text x="200" y="140" text-anchor="middle" font-size="36" font-weight="700" letter-spacing="-1">per cápita</text>
+       <text x="200" y="164" text-anchor="middle" font-size="17" style="font-family:Moontime,'Segoe Script',cursive">una por cabeza</text>
+       <path d="M262 318h22v22h-22zM266 322v6h6v-6zM274 322v6h6v-6zM266 330v6h6v-6zM275 331v5h5v-5z" fill-rule="evenodd"/>
+       <text x="240" y="356" text-anchor="middle" font-size="7">escaneá tu lote · drop 001 · buenos aires</text>`
+    : `<text x="252" y="172" text-anchor="middle" font-size="13" font-weight="700">por lote</text>`;
+  return `<svg viewBox="0 0 400 420" aria-hidden="true">
+    <g class="hook" fill="none" stroke-linecap="round"><path stroke="#6d6a66" stroke-width="4" d="M200 36 V24 C200 18 210 18 210 11 A10 10 0 0 0 190 11"/><path stroke="#9a6a3c" stroke-width="10" d="M140 48 Q200 24 260 48"/></g>
+    <path fill="${l.shirt}" d="M145 36 C160 62 240 62 255 36 L320 60 L396 175 L330 214 L312 190 L314 398 Q200 408 86 398 L88 190 L70 214 L4 175 L80 60 Z"/>
+    <path fill="none" stroke="#000" stroke-opacity=".18" stroke-width="7" d="M147 39 C162 66 238 66 253 39"/>
+    <path fill="none" stroke="#000" stroke-opacity=".14" stroke-width="2" d="M88 190 L96 96 M312 190 L304 96"/>
+    <g fill="${l.ink}">${mark}</g></svg>`;
+}
+
+const stage = $('#stage'), n = lots.length;
+const src = l => l.back ? l.photoBack : l.photo;
+const art = l => (l.photo ? `<img src="${src(l)}" alt="" draggable="false">` : '') + shirt(l) + (l.solo ? `<img class="solo" src="${l.solo}" alt="" draggable="false">` : '');
+const items = lots.map((l, i) => {
+  const d = document.createElement('div');
+  d.className = 'item';
+  d.innerHTML = art(l);
+  d.classList.toggle('has-solo', !!l.solo);
+  d.onclick = () => { if (dragged) return; if (i === index) openLook(); else go(i); };
+  stage.append(d); return d;
+});
+$('#ticks').innerHTML = lots.map(l => `<button class="tick" aria-label="${l.name}"><i></i></button>`).join('');
+[...$('#ticks').children].forEach((t, i) => t.onclick = () => go(i));
+
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let target = 0, cur = calm ? 0 : -1.15, index = -1, playing = !calm, timer, size = 'M';
+const mod = v => ((v % n) + n) % n;
+
+function render(){
+  const W = stage.clientWidth, H = stage.clientHeight;
+  if (!W) return;
+  const h = H - 24, w = h * .5625;
+  items.forEach((el, i) => {
+    const a = mod(i - cur + n / 2) - n / 2, phi = a * 2 * Math.PI / n;
+    const R = Math.min(W * .46, h * .8), P0 = W * 1.3, z = R * (1 - Math.cos(phi)), k = P0 / (P0 + z);
+    el.style.setProperty('--w', w + 'px'); el.style.setProperty('--h', h + 'px');
+    el.style.transform = `translate(${W / 2 + R * Math.sin(phi) * k - w / 2}px, ${H * .36 + (H - 12 - H * .36) * k - h}px) scale(${k})`;
+    el.style.zIndex = Math.round(k * 1000);
+    el.style.filter = `blur(${Math.min(Math.abs(a) * 1.8, 5)}px)`;
+    el.style.opacity = Math.max(0, Math.min(1, (Math.cos(phi) + .9) / .5));
+  });
+}
+(function loop(){
+  const d = target - cur;
+  if (Math.abs(d) > .0005){ cur += calm ? d : d * .09; render(); }
+  requestAnimationFrame(loop);
+})();
+
+const SIZES = ['S','M','L','XL'];
+const COLORS = {'Azul noche':'#26344f', 'Bordó':'#6e2430', 'Negro':'#1d1b19'};
+let pick = '';
+// Porcentajes de ejemplo: en la tienda real salen de los votos guardados
+const SHARE = {'Azul noche':41, 'Bordó':34, 'Negro':25};
+function paint(c){
+  const i = lots.findIndex(l => l.soon), l = lots[i];
+  l.shirt = COLORS[c] || '#c3bcae'; l.ink = COLORS[c] ? '#efe5c9' : '#6f685c';
+  items[i].innerHTML = art(l);
+  const img = items[i].querySelector('img');
+  if (img && COLORS[c]) img.style.filter = `drop-shadow(0 0 9px ${COLORS[c]}55)`;
+}
+const cta = () => `Agregar al carrito · ${size}`;
+function panel(){
+  const l = lots[index];
+  $('#panel').innerHTML = l.soon
+    ? `<div class="info"><span class="label">${l.name} · en votación</span><h2>Lo elegís vos</h2>
+         <p class="muted">Votá el color del próximo lote. El que gana, se produce.</p>
+         <div class="colors" role="group" aria-label="Color">${Object.entries(COLORS).map(([c, hex]) => `<button data-c="${c}" aria-pressed="${c === pick}" ${me.vote ? 'disabled' : ''}><i style="background:${hex}"></i>${c}<span>${SHARE[c]}%</span><u style="width:${SHARE[c]}%;background:${hex}"></u></button>`).join('')}</div></div>
+       <div class="buy">
+         <button class="cta" id="vote" ${me.vote ? 'disabled' : ''}>${me.vote ? 'Ya votaste: ' + me.vote : 'Votar y sumar 10 puntos'}</button>
+         <p class="muted" id="msg" role="status">${me.vote ? 'Sumaste 10 puntos. Te avisamos qué color ganó.' : 'Un voto por persona.'}<br><small>Porcentajes de ejemplo.</small></p></div>`
+    : `<div class="info"><span class="label">Drop 001 · ${l.name}</span><h2>Remera boxy ${l.color.toLowerCase()}</h2>
+         <ul class="pieces"><li><span>Calce</span><span>Boxy oversize</span></li><li><span>Tela</span><span>A completar</span></li><li><span>Cuidado</span><span>Lavar del revés, agua fría</span></li></ul>
+         <a class="qr-link" href="#puntos">Tu remera trae un QR: escanealo y sumá puntos →</a>
+         <details><summary>Guía de talles</summary>
+           <table><tr><th>Talle</th><th>Ancho</th><th>Largo</th></tr>${SIZES.map(s => `<tr><td>${s}</td><td>A completar</td><td>A completar</td></tr>`).join('')}</table>
+         </details>
+       </div>
+       <div class="buy">
+         <span class="label">Talle</span><div class="sizes">${SIZES.map(s => `<button data-s="${s}" aria-pressed="${s === size}">${s}</button>`).join('')}</div>
+         <button class="cta" id="wait">${cta()}</button>
+         <p class="muted" id="msg" role="status">Preventa: producimos según los pedidos.</p>
+       </div>`;
+}
+// Botonera: 'body' muestra al modelo, 'hanger' solo la remera
+let mode = 'body';
+function syncView(){
+  const l = lots[index], solo = mode === 'hanger' || !l.photo;
+  $('#views').hidden = !!l.soon;
+  stage.classList.toggle('hanger', mode === 'hanger');
+  $('#v-body').disabled = !l.photo;
+  $('#v-body').setAttribute('aria-pressed', !solo);
+  $('#v-hanger').setAttribute('aria-pressed', solo);
+  $('#v-turn').hidden = !l.photoBack;
+  $('#v-turn').setAttribute('aria-pressed', !!l.back);
+}
+$('#v-turn').onclick = () => {
+  const l = lots[index];
+  l.back = !l.back; items[index].innerHTML = art(l);
+  playing = false; schedule(); syncView(); render();
+};
+function setMode(m){ mode = m; playing = false; schedule(); syncView(); }
+$('#v-body').onclick = () => setMode('body');
+$('#v-hanger').onclick = () => setMode('hanger');
+function mark(){
+  const i = mod(target);
+  if (i === index) return;
+  index = i; panel(); $('#see').hidden = !!lots[i].soon; syncView();
+  [...$('#ticks').children].forEach((t, k) => t.setAttribute('aria-current', k === i));
+}
+function schedule(){
+  clearTimeout(timer);
+  $('#auto').textContent = playing ? '❚❚' : '▶';
+  if (playing) timer = setTimeout(() => { if (!document.hidden && !$('#drop').hidden) target++; mark(); schedule(); }, 5000);
+}
+function move(step){ target += step; mark(); schedule(); }
+function go(i){ let d = mod(i - index); if (d > n / 2) d -= n; move(d); }
+$('#prev').onclick = () => move(-1);
+$('#next').onclick = () => move(1);
+$('#auto').onclick = () => { playing = !playing; schedule(); };
+stage.onkeydown = e => { if (e.key === 'ArrowRight') move(1); if (e.key === 'ArrowLeft') move(-1); };
+let startX = null, dragged = false;
+stage.onpointerdown = e => { startX = e.clientX; dragged = false; };
+addEventListener('pointerup', e => {
+  if (startX === null) return;
+  const dx = e.clientX - startX; startX = null;
+  if (Math.abs(dx) > 30){ dragged = true; move(dx < 0 ? 1 : -1); }
+});
+$('#panel').onclick = e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  playing = false; schedule();
+  if (b.dataset.s){
+    size = b.dataset.s;
+    document.querySelectorAll('.sizes button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    $('#wait').textContent = cta();
+  }
+  if (b.dataset.c){
+    pick = b.dataset.c; paint(pick); $('#msg').innerHTML = 'Un voto por persona.<br><small>Porcentajes de ejemplo.</small>';
+    document.querySelectorAll('.colors button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  }
+  if (b.id === 'vote'){
+    if (!pick) { $('#msg').textContent = 'Elegí un color para votar.'; return; }
+    const color = pick;
+    need(() => { if (me.vote) return; me.vote = color; pick = color; paint(color); add(10, 'Votaste el próximo color'); save(); panel(); });
+  }
+  if (b.id === 'wait'){
+    const l = lots[index], it = me.cart.find(x => x.code === l.code && x.size === size);
+    if (it) it.qty++; else me.cart.push({code:l.code, size, qty:1});
+    save();
+    $('#msg').textContent = `Agregado al carrito: ${l.color.toLowerCase()}, talle ${size}.`;
+  }
+};
+
+// Puntos
+const KEY = 'por-lote-demo';
+const blank = () => ({points:0, welcome:false, photo:false, name:'', email:'', cart:[], log:[]});
+const add = (n, label) => { me.points += n; me.log.unshift({n, label}); };
+// Lo que se muestra en Mis puntos mientras no hay cuenta
+const SAMPLE = {points:70, welcome:true, photo:false, vote:'Azul noche', log:[
+  {n:10, label:'Votaste el próximo color'},
+  {n:40, label:'Compra · Remera verde oliva'},
+  {n:20, label:'Bienvenida: escaneaste el Lote 002'}]};
+function showPoints(){
+  const v = me.name ? me : SAMPLE, left = Math.max(0, 100 - v.points);
+  $('#who').textContent = me.name ? `Hola, ${me.name.split(' ')[0]}.` : 'Así se ve una cuenta. Estos datos son de ejemplo.';
+  $('#score').textContent = v.points;
+  $('#ring').style.setProperty('--p', Math.min(v.points, 100));
+  $('#reward').textContent = left ? `Te faltan ${left} puntos` : 'Descuento desbloqueado';
+  $('#reward-sub').textContent = left ? 'para tu descuento en el próximo lote.' : 'Valor del descuento: a completar.';
+  $('#log').innerHTML = v.log.map(x => `<li><span>${x.label}</span><b>+${x.n}</b></li>`).join('') || '<li><span class="muted">Todavía no sumaste puntos.</span></li>';
+  $('#ways').innerHTML = [['Cada compra', 40, false], ['Escanear tu código (una vez)', 20, v.welcome], ['Foto con la remera (una vez)', 10, v.photo], ['Votar el próximo color (una vez)', 10, !!v.vote]]
+    .map(([t, n, done]) => `<li class="${done ? 'done' : ''}"><i aria-hidden="true">${done ? '✓' : ''}</i><span>${t}${done ? '<em> · hecho</em>' : ''}</span><b>+${n}</b></li>`).join('');
+}
+let me = blank();
+try { Object.assign(me, JSON.parse(localStorage.getItem(KEY))); } catch {}
+me.cart = me.cart.filter(x => lots.some(l => l.code === x.code));
+if (me.vote) { pick = me.vote; paint(pick); }
+function save(){
+  try { localStorage.setItem(KEY, JSON.stringify(me)); } catch {}
+  $('#photo').disabled = me.photo;
+  $('#user-name').textContent = me.name.split(' ')[0];
+  showPoints(); showRef();
+  $('#join').hidden = !!me.name;
+  const total = me.cart.reduce((s, x) => s + x.qty, 0);
+  $('#bag-n').textContent = total; $('#bag-n').hidden = !total;
+  $('#cart-list').innerHTML = me.cart.map((x, i) => {
+    const l = lots.find(y => y.code === x.code);
+    return `<li><span>Remera ${l.color.toLowerCase()} · ${x.size}${x.qty > 1 ? ' × ' + x.qty : ''}</span><button data-i="${i}">Quitar</button></li>`;
+  }).join('') || '<li><span>Todavía no agregaste nada.</span></li>';
+  $('#order').hidden = !total;
+}
+let pending = null;
+function need(fn){
+  if (me.name) return fn();
+  pending = fn; $('#account').showModal();
+}
+$('#signup').onsubmit = e => {
+  e.preventDefault();
+  me.name = $('#f-name').value.trim(); me.email = $('#f-mail').value.trim();
+  if (!me.name) return;
+  const fn = pending; pending = null;
+  save(); $('#account').close(); e.target.reset(); fn?.();
+};
+$('#account').onclose = () => { if (!me.name) pending = null; };
+$('#regret').onclick = () => $('#regret-box').showModal();
+document.querySelectorAll('.sheet .close').forEach(b => b.onclick = () => b.closest('dialog').close());
+$('#user').onclick = () => { if (me.name) location.hash = 'puntos'; else need(() => {}); };
+$('#join').onclick = () => need(() => {});
+$('#bag').onclick = () => { playing = false; schedule(); $('#cart-msg').textContent = ''; $('#cart').showModal(); };
+$('#cart-list').onclick = e => { const i = e.target.dataset.i; if (i !== undefined){ me.cart.splice(i, 1); save(); } };
+$('#order').onclick = () => {
+  if (!me.name){ $('#cart').close(); return need(() => $('#cart').showModal()); }
+  add(40, 'Compra'); me.cart = []; save();
+  $('#cart-msg').textContent = 'Pedido anotado. Sumaste 40 puntos. (Demo: no se cobra nada.)';
+};
+$('#photo').onclick = () => need(() => { if (me.photo) return; add(10, 'Foto con la remera'); me.photo = true; save(); });
+$('#reset').onclick = () => { me = blank(); pick = ''; paint(pick); save(); panel(); render(); };
+
+$('#scan').onsubmit = e => {
+  e.preventDefault();
+  const code = $('#code').value.trim().toUpperCase(), l = lots.find(x => x.code === code), r = $('#result');
+  r.hidden = false;
+  if (!l){ r.innerHTML = '<p>No encontramos ese código. Probá con PL001-L02 o PL001-L03.</p>'; return; }
+  const first = !!me.name && !me.welcome;
+  if (first){ me.welcome = true; add(20, `Bienvenida: escaneaste el ${l.name}`); save(); }
+  r.innerHTML = `<span class="label">Drop 001 · ${l.name}</span><h2>Remera ${l.color.toLowerCase()}, estampa ${l.print.toLowerCase()}</h2>${barcode(l.code)}
+    ${me.name ? `<p>${first ? 'Bienvenido a Por Lote: sumaste 20 puntos.' : 'Ya tenías tu bono de bienvenida.'}</p><a href="#puntos">Ver mis puntos →</a>` : '<button type="button" class="cta" id="claim">Crear mi cuenta y sumar 20 puntos</button>'}`;
+  $('#claim')?.addEventListener('click', () => need(() => $('#scan').requestSubmit()));
+};
+
+function route(){
+  const [page, code] = location.hash.slice(1).split('/');
+  const id = page === 'q' ? 'escanear' : ['escanear','puntos','etiquetas','gorras','comunidad'].includes(page) ? page : 'drop';
+  document.querySelectorAll('main').forEach(m => m.hidden = m.id !== id);
+  $('#hero').hidden = $('#how').hidden = $('#faq').hidden = $('#ig').hidden = id !== 'drop';
+  scrollTo(0, 0);
+  document.querySelectorAll('nav a').forEach(a => a.toggleAttribute('aria-current', false));
+  $(`nav a[href="#${page === 'q' ? 'escanear' : page}"]`)?.setAttribute('aria-current', 'page');
+  if (code) $('#code').value = code;
+  if (page === 'q') $('#scan').requestSubmit();
+  if (page === 'remeras') requestAnimationFrame(() => $('#drop').scrollIntoView());
+  render();
+}
+// Etiquetas para imprimir (no está en el menú): #etiquetas
+$('#labels').innerHTML = lots.filter(l => !l.soon).map(l =>
+  `<div class="card tags"><h2>${l.name} · ${l.color}</h2>${barcode(l.code)}${qr(SITE + '#q/' + l.code)}</div>`).join('');
+$('#print').onclick = () => print();
+// Portada: alterna las dos fotos
+const shots = [...document.querySelectorAll('#slides img')];
+let shot = 0, rolling = !calm, roll;
+function showShot(i){
+  shot = i;
+  shots.forEach((s, k) => s.classList.toggle('on', k === i));
+  document.querySelectorAll('[data-slide]').forEach((b, k) => b.setAttribute('aria-current', k === i));
+}
+function playShots(){
+  clearInterval(roll);
+  $('#hero-play').textContent = rolling ? '❚❚' : '▶';
+  $('#hero-play').setAttribute('aria-label', rolling ? 'Pausar las fotos' : 'Reproducir las fotos');
+  if (rolling) roll = setInterval(() => { if (!document.hidden && !$('#hero').hidden) showShot((shot + 1) % shots.length); }, 7500);
+}
+document.querySelectorAll('[data-slide]').forEach(b => b.onclick = () => { showShot(+b.dataset.slide); playShots(); });
+$('#hero-play').onclick = () => { rolling = !rolling; playShots(); };
+playShots();
+requestAnimationFrame(() => { shots[0].classList.remove('on'); requestAnimationFrame(() => showShot(shot)); });
+// Celular de muestra en Escanear
+// Papelitos y conteo de las pantallas con premio
+const prizes = [null, {from:0, to:20, plus:'+'}, {from:20, to:100, plus:''}];
+document.querySelectorAll('.ph').forEach((screen, n) => {
+  if (!n) return;
+  for (let i = 0; i < 18; i++){
+    const c = document.createElement('i'), a = i / 18 * Math.PI * 2, d = 90 + (i % 3) * 30;
+    c.className = 'burst';
+    c.setAttribute('aria-hidden', 'true');
+    c.style.cssText = `background:${['#c9932b','#55603a','#1d1b19'][i % 3]};--x:${Math.cos(a) * d}px;--y:${Math.sin(a) * d}px;--r:${i * 47}deg`;
+    screen.append(c);
+  }
+});
+let counting;
+function countUp(i){
+  cancelAnimationFrame(counting);
+  const {from, to, plus} = prizes[i], num = document.querySelectorAll('.ph')[i].querySelector('.ph-big');
+  if (calm) return;
+  const t0 = performance.now(), time = i === 1 ? 800 : 1400, wait = i === 1 ? 300 : 1500;
+  num.textContent = plus + from;
+  const tick = t => {
+    const k = Math.min(Math.max((t - t0 - wait) / time, 0), 1);
+    num.textContent = plus + Math.round(from + (to - from) * k);
+    if (k < 1) counting = requestAnimationFrame(tick);
+  };
+  counting = requestAnimationFrame(tick);
+}
+$('#ph-qr').innerHTML = qr(SITE + '#q/PL001-L02');
+const screens = [...document.querySelectorAll('.ph')], steps = [...document.querySelectorAll('[data-ph]')];
+let step = 0, demo;
+function showStep(i){
+  step = i;
+  if (i) countUp(i);
+  screens.forEach((s, k) => s.classList.toggle('on', k === i));
+  steps.forEach((b, k) => b.setAttribute('aria-current', k === i));
+}
+function playSteps(){
+  clearInterval(demo);
+  if (!calm) demo = setInterval(() => { if (!document.hidden && !$('#escanear').hidden) showStep((step + 1) % screens.length); }, 4200);
+}
+// Al elegir un paso a mano, queda quieto
+steps.forEach(b => b.onclick = () => { clearInterval(demo); showStep(+b.dataset.ph); });
+playSteps();
+
+// Comunidad: carrusel curvo, los costados vienen hacia la pantalla
+const curve = $('#co-stage'), originals = [...$('#co-track').children];
+// Se repiten para que la curva nunca quede vacía
+for (let r = 0; r < 2; r++) originals.forEach(o => {
+  const copy = o.cloneNode(true);
+  copy.setAttribute('aria-hidden', 'true');
+  copy.querySelector('img').alt = '';
+  $('#co-track').append(copy);
+});
+const cards = [...$('#co-track').children], total = cards.length;
+let spot = 0, goal = 0, grab = null, hold = false;
+function bend(){
+  const w = cards[0].offsetWidth;
+  if (!w) return;
+  const step = 22 * Math.PI / 180, R = (w + w * .07) / step;
+  cards.forEach((c, i) => {
+    const d = ((i - spot + total / 2) % total + total) % total - total / 2, a = d * step;
+    c.style.transform = `translate(-50%,-50%) translate3d(${R * Math.sin(a)}px,0,${R * (1 - Math.cos(a))}px) rotateY(${-a}rad)`;
+    c.style.opacity = Math.max(0, Math.min(1, 3.8 - Math.abs(d)));
+  });
+}
+const visible = () => !$('#comunidad').hidden && !document.hidden;
+(function spin(){
+  if (visible()){
+    spot += (goal - spot) * (calm || grab ? 1 : .08);
+    bend();
+  }
+  requestAnimationFrame(spin);
+})();
+if (!calm) setInterval(() => { if (visible() && !grab && !hold) goal++; }, 3200);
+$('#co-prev').onclick = () => goal = Math.round(goal) - 1;
+$('#co-next').onclick = () => goal = Math.round(goal) + 1;
+curve.onkeydown = e => { if (e.key === 'ArrowLeft') $('#co-prev').click(); if (e.key === 'ArrowRight') $('#co-next').click(); };
+curve.onpointerenter = e => { if (e.pointerType === 'mouse') hold = true; };
+curve.onpointerleave = () => hold = false;
+curve.onpointerdown = e => { grab = {x:e.clientX, from:spot}; goal = spot; curve.setPointerCapture(e.pointerId); };
+curve.onpointermove = e => { if (grab) goal = grab.from - (e.clientX - grab.x) / cards[0].offsetWidth; };
+curve.onpointerup = curve.onpointercancel = () => { if (grab) goal = Math.round(goal); grab = null; };
+// Blog: notas de ejemplo
+const POSTS = [
+  {tag:'La marca', title:'Por qué producimos por lote', img:'hero-2.webp', lead:'Menos stock parado y cada tanda con identidad propia.',
+   body:['No hacemos todo de una vez. Cada lote sale en una tanda, con su color y su código.', 'Así producimos según los pedidos y cada prenda queda identificada con el lote al que pertenece.']},
+  {tag:'Novedades', title:'Se vota el próximo color', img:'lote-005.webp', lead:'Azul noche, bordó o negro: lo decide la comunidad.',
+   body:['El Lote 005 todavía no tiene color. Entrá a Productos, elegí tu favorito y sumá 10 puntos.', 'El que gane, se produce.']},
+  {tag:'Cuidado', title:'Que tu estampa dure más', img:'hero.webp', lead:'Tres hábitos simples para cuidar tu remera.',
+   body:['Lavala del revés y con agua fría.', 'Secala a la sombra y no planches sobre la estampa.']}
+];
+$('#co-posts').innerHTML = POSTS.map((x, i) => `<button type="button" class="co-post" data-post="${i}"><img src="${x.img}" alt="" loading="lazy"><span class="co-cover"><span class="label">${x.tag}</span><b>${x.title}</b></span></button>`).join('');
+let reading = 0;
+function comments(){
+  const list = (me.notes || {})[reading] || [];
+  $('#post-list').replaceChildren(...(list.length ? list : [null]).map(c => {
+    const li = document.createElement('li');
+    if (!c){ li.className = 'muted'; li.textContent = 'Todavía no hay comentarios. Dejá el primero.'; return li; }
+    const who = document.createElement('b');
+    who.textContent = c.who;
+    li.append(who, c.text);
+    return li;
+  }));
+}
+document.querySelectorAll('.co-post').forEach(b => b.onclick = () => {
+  reading = +b.dataset.post;
+  const x = POSTS[reading];
+  $('#post-img').src = x.img;
+  $('#post-tag').textContent = x.tag;
+  $('#post-title').textContent = x.title;
+  $('#post-body').replaceChildren(...x.body.map(t => Object.assign(document.createElement('p'), {textContent:t})));
+  $('#post-text').value = '';
+  comments();
+  $('#post').showModal();
+});
+$('#post-close').onclick = () => $('#post').close();
+$('#post-form').onsubmit = e => {
+  e.preventDefault();
+  const text = $('#post-text').value.trim();
+  if (!text) return;
+  need(() => {
+    me.notes ||= {};
+    (me.notes[reading] ||= []).push({who:me.name.split(' ')[0], text});
+    save(); comments(); $('#post-text').value = '';
+  });
+};
+
+// Link de afiliado
+function showRef(){
+  const on = !!me.name;
+  $('#ref-box').hidden = !on;
+  $('#ref-join').hidden = on;
+  if (!on) return;
+  // Código estable a partir del email, sin mostrarlo en el link
+  let n = 0;
+  for (const c of me.email) n = (n * 31 + c.charCodeAt(0)) >>> 0;
+  const link = `${SITE}?ref=${n.toString(36).toUpperCase()}`;
+  $('#ref-link').value = link;
+  $('#ref-wa').href = 'https://wa.me/?text=' + encodeURIComponent('Mirá Por Lote: ' + link);
+}
+$('#ref-join').onclick = () => need(() => {});
+$('#ref-copy').onclick = async () => {
+  try { await navigator.clipboard.writeText($('#ref-link').value); $('#ref-msg').textContent = 'Link copiado.'; }
+  catch { $('#ref-link').select(); $('#ref-msg').textContent = 'Seleccionado: copialo con Ctrl+C.'; }
+};
+
+// Flecha de la portada
+$('#hero-down').onclick = () => $('#drop').scrollIntoView({behavior: calm ? 'auto' : 'smooth'});
+
+$('#how-go').onclick = () => $('#drop').scrollIntoView({behavior: calm ? 'auto' : 'smooth'});
+
+// Feed de ejemplo: al tocar una foto se ve grande
+document.querySelectorAll('.ig-grid button').forEach(b => b.onclick = () => {
+  const img = b.querySelector('img');
+  $('#ig-img').src = img.src;
+  $('#ig-img').alt = img.alt;
+  $('#ig-text').textContent = b.dataset.text;
+  $('#ig-view').showModal();
+});
+$('#ig-close').onclick = () => $('#ig-view').close();
+
+// Desplegable de productos
+const menu = $('.menu');
+addEventListener('click', e => {
+  const link = e.target.closest('.menu a');
+  if (link && link.hash === location.hash) route();
+  if (link || !menu.contains(e.target)) menu.open = false;
+});
+addEventListener('keydown', e => { if (e.key === 'Escape') menu.open = false; });
+$('#go-drop').onclick = () => $('#drop').scrollIntoView({behavior: calm ? 'auto' : 'smooth'});
+addEventListener('hashchange', route);
+new ResizeObserver(render).observe(stage);
+save(); route(); mark(); schedule();
+
+// Vista con zoom. Los puntos van en % de la imagen: [x, y, texto]
+const pins = {
+  photo: [[64, 27, 'Frente: Por Lote manuscrito + Drop 001'], [20, 31, 'Manga: código de barras + Lote 002'], [43, 45, 'Costado: texto vertical']],
+  script:[[75, 36, 'Frente: Por Lote manuscrito + Drop 001'], [8, 32, 'Manga: código de barras + Lote 002'], [36, 70, 'Costado: texto vertical'], [63, 90,'Bajo: parche con QR']],
+  solo: [[70, 30, 'Frente: Por Lote manuscrito + Drop 001'], [9, 36, 'Manga: código de barras + Lote 002'], [36, 67, 'Costado: texto vertical']],
+  photoMini: [[70, 26, 'Frente: por lote en mostaza']],
+  drawMini:  [[72, 40, 'Frente: por lote en mostaza']],
+  photoMiniBack: [[72, 24, 'Espalda: per cápita, una por cabeza'], [76, 40, 'Abajo: QR del lote']],
+  drawMiniBack:  [[75, 34, 'Espalda: per cápita, una por cabeza'], [75, 78, 'Abajo: QR del lote']],
+  photoFront: [[71, 25,'Frente: Por Lote + Drop 001']],
+  drawFront:  [[75, 31, 'Frente: Por Lote + Drop 001']],
+  photoBack: [[72, 27,'Espalda: Hecho por lote'], [63, 48, 'Bajo: texto y QR']],
+  drawBack:  [[76, 36, 'Espalda: Hecho por lote'], [62, 83, 'Bajo: texto y QR']],
+  draw:  [[63, 40,'Frente: código + Por Lote'], [72, 90, 'Bajo: parche con QR']]
+};
+const look = $('#look'), view = $('#view'), fig = $('#fig');
+let down = null, moved = false;
+
+function zoomTo(on, x = 50, y = 30){
+  view.classList.toggle('zoomed', on);
+  fig.style.transformOrigin = `${x}% ${y}%`;
+  $('#zoom').textContent = on ? 'Alejar' : 'Acercar';
+  $('#zoom').setAttribute('aria-pressed', on);
+}
+function openLook(){
+  const l = lots[index];
+  if (l.soon) return;
+  playing = false; schedule();
+  const photo = mode === 'body' && l.photo;
+  const only = !photo && l.solo;
+  fig.style.setProperty('--ratio', photo ? 941 / 1672 : only ? 1316 / 1185 : 400 / 420);
+  fig.innerHTML = (photo ? `<img src="${src(l)}" alt="Remera ${l.color.toLowerCase()}, ${l.name}" draggable="false">` : only ? `<img src="${l.solo}" alt="Remera ${l.color.toLowerCase()} sola, ${l.name}" draggable="false">` : shirt(l))
+    + pins[only ? 'solo' : l.mini ? (photo ? 'photo' : 'draw') + (l.back ? 'MiniBack' : 'Mini') :l.photoBack ?(photo ? 'photo' : 'draw') + (l.back ? 'Back' : 'Front') :photo ? 'photo' : l.script ? 'script' : 'draw'].map(([x, y, t], i) => `<button class="pin" style="left:${x}%;top:${y}%" data-x="${x}" data-y="${y}" data-t="${t}" aria-label="${t}">${i + 1}</button>`).join('');
+  $('#look-name').textContent = `${l.name} · ${l.color}`;
+  $('#tip').textContent = 'Tocá la remera para acercar, o un número para ver el detalle.';
+  zoomTo(false);
+  look.showModal();
+}
+// posición del puntero en % de la figura sin ampliar
+function at(e){
+  const r = view.getBoundingClientRect();
+  const w = fig.offsetWidth, h = fig.offsetHeight;
+  const clamp = v => Math.max(0, Math.min(100, v));
+  return [clamp((e.clientX - r.left - (r.width - w) / 2) / w * 100), clamp((e.clientY - r.top - (r.height - h) / 2) / h * 100)];
+}
+view.onpointerdown = e => { down = [e.clientX, e.clientY]; moved = false; };
+view.onpointermove = e => {
+  if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 8) moved = true;
+  if (view.classList.contains('zoomed') && (e.pointerType === 'mouse' || down)) fig.style.transformOrigin = at(e).map(v => v + '%').join(' ');
+};
+view.onpointerup = view.onpointercancel = () => down = null;
+view.onclick = e => {
+  const p = e.target.closest('.pin');
+  if (p){ $('#tip').textContent = p.dataset.t; zoomTo(true, p.dataset.x, p.dataset.y); return; }
+  if (!moved) zoomTo(!view.classList.contains('zoomed'), ...at(e));
+};
+$('#zoom').onclick = () => zoomTo(!view.classList.contains('zoomed'));
+$('#close').onclick = () => look.close();
+$('#see').onclick = openLook;
+</script>
+</body>
+</html>
