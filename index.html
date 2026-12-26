@@ -515,6 +515,17 @@ dialog::-webkit-scrollbar-track{margin:20px 0}
 #post-close,.post-share{display:inline-flex;align-items:center;gap:7px;min-height:40px;box-sizing:border-box;padding:0 16px;font-size:13px;border:0;border-radius:999px;background:var(--paper);color:var(--ink);cursor:pointer}
 .post-share{position:absolute;top:14px;right:118px;z-index:2}
 .post-share svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* Blog en celular: notas compactas, miniatura + título */
+@media (max-width:800px){
+.co-blog h2{font-size:24px}
+.co-blog h2+p{font-size:13px}
+.co-blog .co-posts{gap:10px;margin-top:18px}
+.co-blog .co-post{display:flex;align-items:stretch;width:100%;aspect-ratio:auto;height:112px;border-radius:18px}
+.co-blog .co-post img{flex:none;width:96px;height:100%;transform:none}
+.co-blog .co-cover{position:static;flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:0 16px;background:none;color:var(--ink)}
+.co-blog .co-cover .label{margin:0 0 4px;color:var(--muted)}
+.co-blog .co-cover b{font-size:16px}
+}
 </style>
 </head>
 <body>
