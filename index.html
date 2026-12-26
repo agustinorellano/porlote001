@@ -511,6 +511,10 @@ header nav#mainnav .menu div a{min-height:44px;font-size:16px}
 ::-webkit-scrollbar-button{display:none;width:0;height:0}
 dialog::-webkit-scrollbar-track{margin:20px 0}
 @supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:rgba(110,102,90,.55) transparent}}
+/* Compartir sobre la foto, al lado de Cerrar */
+#post-close,.post-share{display:inline-flex;align-items:center;gap:7px;min-height:40px;box-sizing:border-box;padding:0 16px;font-size:13px;border:0;border-radius:999px;background:var(--paper);color:var(--ink);cursor:pointer}
+.post-share{position:absolute;top:14px;right:118px;z-index:2}
+.post-share svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -669,6 +673,7 @@ dialog::-webkit-scrollbar-track{margin:20px 0}
 </main>
 
 <dialog id="post" class="sheet" aria-labelledby="post-title">
+  <button type="button" class="post-share" id="share-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg><span id="share-label" aria-live="polite">Compartir</span></button>
   <button type="button" class="post-close" id="post-close">Cerrar ✕</button>
   <div class="post-hero">
   <img id="post-img" alt="">
@@ -679,7 +684,6 @@ dialog::-webkit-scrollbar-track{margin:20px 0}
   </div>
   <div id="post-body"></div>
   <div class="share">
-    <button type="button" id="share-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg>Compartir</button>
     <a id="share-wa" target="_blank" rel="noopener">WhatsApp</a>
     <span id="share-msg" role="status"></span>
   </div>
@@ -1313,6 +1317,7 @@ document.querySelectorAll('.co-post').forEach(b => b.onclick = () => {
   comments();
   $('#share-wa').href = 'https://wa.me/?text=' + encodeURIComponent(x.title + ' ' + postLink(reading));
   $('#share-msg').textContent = '';
+  $('#share-label').textContent = 'Compartir';
   $('#post').showModal();
 });
 // Compartir: cada nota tiene su propio link (#nota/número)
@@ -1323,7 +1328,7 @@ $('#share-btn').onclick = async () => {
     try { await navigator.share({title, url}); return; }
     catch (err){ if (err.name === 'AbortError') return; }
   }
-  try { await navigator.clipboard.writeText(url); $('#share-msg').textContent = 'Link copiado.'; }
+  try { await navigator.clipboard.writeText(url); $('#share-label').textContent = 'Link copiado'; }
   catch { $('#share-msg').textContent = url; }
 };
 $('#post-close').onclick = () => $('#post').close();
