@@ -820,6 +820,7 @@ header nav#mainnav a[href="#gorras"]::after{content:"Pronto";margin-left:auto;fo
   <div class="co-stage" id="co-stage" tabindex="0" aria-label="Fotos de los lotes. Usá las flechas">
     <ul id="co-track">
       <li><figure><video src="lote-002-video.mp4" poster="lote-002-video.webp" muted loop playsinline preload="metadata" aria-label="Video: modelo caminando con la remera verde oliva"></video><figcaption>Lote 002 · En movimiento</figcaption></figure></li>
+      <li><figure><video src="lote-003-video.mp4" poster="lote-003-video.webp" muted loop playsinline preload="metadata" aria-label="Video: modelo girando con la remera blanco hueso, de frente y de espalda"></video><figcaption>Lote 003 · Frente y espalda</figcaption></figure></li>
       <li><figure><img src="lote-002-calle.webp" alt="Remera verde oliva cruzando la calle" draggable="false"><figcaption>Lote 002 · En la calle</figcaption></figure></li>
       <li><figure><img src="hero.webp" alt="Modelo sentado en el asfalto con la remera verde oliva" draggable="false"><figcaption>Lote 002 · Verde oliva</figcaption></figure></li>
       <li><figure><img src="hero-2.webp" alt="Espalda de la remera blanco hueso en la calle" draggable="false"><figcaption>Hecho por lote</figcaption></figure></li>
@@ -1351,7 +1352,8 @@ const cards = [...$('#co-track').children], total = cards.length;
 // El video corre sin sonido, solo mientras se ve Comunidad
 const clips = [...$('#co-track').querySelectorAll('video')];
 clips.forEach(v => v.muted = true);
-setInterval(() => clips.forEach(v => { if (visible() && !calm) { if (v.paused) v.play().catch(() => {}); } else v.pause(); }), 500);
+setInterval(() => clips.forEach(v => { const r = v.getBoundingClientRect();
+  if (visible() && !calm && r.right > 0 && r.left < innerWidth && +v.closest('li').style.opacity > 0) { if (v.paused) v.play().catch(() => {}); } else v.pause(); }), 500);
 let spot = 0, goal = 0, grab = null, hold = false;
 function bend(){
   const w = cards[0].offsetWidth;
