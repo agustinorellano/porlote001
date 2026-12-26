@@ -551,6 +551,27 @@ dialog::-webkit-scrollbar-track{margin:20px 0}
 .hero-copy button{padding:10px 24px}
 .hero-down{bottom:8px;padding:6px 18px 4px}
 }
+/* Ficha de producto: en celular, talle y botón primero y los detalles plegados */
+@media (min-width:801px){.specs>summary{display:none}}
+@media (max-width:800px){
+aside:has(.pieces){display:flex;flex-direction:column;padding:18px 16px 14px}
+aside .info:has(.pieces){display:contents}
+aside:has(.pieces) .info>.label{order:1;margin:0}
+aside:has(.pieces) .info>h2{order:2;margin:2px 0 0;font-size:19px;line-height:1.3}
+aside:has(.pieces) .buy{order:3;position:static;margin:14px 0 12px;padding:0;border:0;background:none}
+aside:has(.pieces) .buy .sizes{gap:8px;margin:6px 0 10px}
+aside:has(.pieces) .buy .sizes button{min-width:48px;height:40px}
+aside:has(.pieces) .buy .cta{min-height:46px;height:46px;margin:0;padding-top:0;padding-bottom:0}
+aside:has(.pieces) .buy p{margin:8px 0 0;font-size:12px}
+aside:has(.pieces) .info>details{order:4;border-top:1px solid var(--line)}
+aside:has(.pieces) .info>.qr-link{order:5;border-top:1px solid var(--line);margin:0;padding-top:6px;font-size:13px}
+aside:has(.pieces) .info details summary{display:flex;justify-content:space-between;align-items:center;padding:0;min-height:44px;text-decoration:none;list-style:none}
+aside:has(.pieces) .info details summary::-webkit-details-marker{display:none}
+aside:has(.pieces) .info details summary::after{content:"+";font-size:18px}
+aside:has(.pieces) .info details[open] summary::after{content:"−"}
+aside:has(.pieces) .pieces{margin:0 0 10px;font-size:13px}
+aside:has(.pieces) .pieces li{padding-top:9px;padding-bottom:9px}
+}
 </style>
 </head>
 <body>
@@ -1037,7 +1058,7 @@ function panel(){
          <button class="cta" id="vote" ${me.vote ? 'disabled' : ''}>${me.vote ? 'Ya votaste: ' + me.vote : 'Votar y sumar 10 puntos'}</button>
          <p class="muted" id="msg" role="status">${me.vote ? 'Sumaste 10 puntos. Te avisamos qué color ganó.' : 'Un voto por persona.'}<br><small>Porcentajes de ejemplo.</small></p></div>`
     : `<div class="info"><span class="label">Drop 001 · ${l.name}</span><h2>Remera boxy ${l.color.toLowerCase()}</h2>
-         <ul class="pieces"><li><span>Calce</span><span>Boxy oversize</span></li><li><span>Tela</span><span>A completar</span></li><li><span>Cuidado</span><span>Lavar del revés, agua fría</span></li></ul>
+         <details class="specs" ${matchMedia('(min-width:801px)').matches ? 'open' : ''}><summary>Detalles del producto</summary><ul class="pieces"><li><span>Calce</span><span>Boxy oversize</span></li><li><span>Tela</span><span>A completar</span></li><li><span>Cuidado</span><span>Lavar del revés, agua fría</span></li></ul></details>
          <a class="qr-link" href="#puntos">Tu remera trae un QR: escanealo y sumá puntos →</a>
          <details><summary>Guía de talles</summary>
            <table><tr><th>Talle</th><th>Ancho</th><th>Largo</th></tr>${SIZES.map(s => `<tr><td>${s}</td><td>A completar</td><td>A completar</td></tr>`).join('')}</table>
@@ -1459,6 +1480,10 @@ addEventListener('click', e => {
   else if (e.target.closest('.menu summary')) e.preventDefault();
 }, true);
 addEventListener('keydown', e => { if (e.key === 'Escape') sheet(false); });
+
+// Los detalles quedan abiertos en computadora y plegados en celular
+const wide = matchMedia('(min-width:801px)');
+wide.addEventListener('change', e => { const s = $('.specs'); if (s) s.open = e.matches; });
 
 // Desplegable de productos
 const menu = $('.menu');
