@@ -690,6 +690,26 @@ header nav#mainnav a[href="#gorras"]::after{content:"Pronto";margin-left:auto;fo
 /* Título de Comunidad: tamaño original, letra manuscrita */
 .co-head.co-banner .script{font-size:clamp(34px,5vw,46px);gap:4px}
 .co-head.co-banner{padding:16px 16px 20px}
+/* Campaña, segunda versión: tarjeta con etiqueta de la prenda */
+.campaign{display:grid;grid-template-columns:auto minmax(0,460px);justify-content:center;gap:clamp(32px,6vw,96px);margin:24px 12px;padding:40px 24px;border-radius:36px;background:radial-gradient(70% 90% at 25% 50%,#34331f,#161616 70%)}
+.cam-video{height:min(640px,calc(100svh - 170px));box-shadow:0 30px 70px rgba(0,0,0,.55)}
+.cam-tag{position:absolute;left:14px;bottom:14px;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(22,22,22,.65);font-size:11px;letter-spacing:1.5px;text-transform:uppercase}
+.cam-tag i{width:9px;height:9px;border-radius:50%;background:#efe5c9}
+.cam-copy{align-self:center;max-width:none}
+.cam-copy h2{font-family:'Playwrite NZ','Segoe Script',cursive;font-size:clamp(32px,3.4vw,50px);line-height:1.35;margin:0 0 8px}
+.cam-copy p{margin:0 0 22px}
+.cam-facts{list-style:none;margin:0 0 28px;padding:0;border-top:1px solid rgba(239,229,201,.18)}
+.cam-facts li{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid rgba(239,229,201,.18);font-size:14px}
+.cam-facts b{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid #e0ac45;color:#e0ac45;font-size:12px}
+.cam-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
+.cam-actions a{font-size:13px;text-decoration:underline;text-underline-offset:4px;color:inherit}
+@media (max-width:800px){
+.campaign{display:block;margin:0;padding:0;border-radius:0}
+.cam-video{height:min(82svh,177.8vw);box-shadow:none}
+.cam-tag{top:14px;bottom:auto}
+.cam-copy h2{font-size:30px}
+.cam-facts,.cam-actions a{display:none}
+}
 </style>
 </head>
 <body>
@@ -748,12 +768,20 @@ header nav#mainnav a[href="#gorras"]::after{content:"Pronto";margin-left:auto;fo
   <div class="cam-video">
     <video id="cam" src="campana.mp4" poster="campana.webp" muted loop playsinline preload="metadata" aria-label="Video de campaña: modelo cruzando la calle con la remera blanco hueso"></video>
     <button type="button" class="cam-pause" id="cam-pause" aria-label="Pausar el video">&#10074;&#10074;</button>
+    <span class="cam-tag"><i></i>Lote 003 · Blanco hueso</span>
   </div>
   <div class="cam-copy">
-    <p class="label">Lote 003 · Blanco hueso</p>
     <h2 id="cam-title">Hecho por lote.</h2>
-    <p>Sale por tandas y cada prenda trae su código.</p>
-    <button type="button" class="cta" id="cam-go">Ver el drop</button>
+    <p>Una remera boxy que sale por tandas.</p>
+    <ul class="cam-facts">
+      <li><b>1</b>Se produce por lote, según los pedidos.</li>
+      <li><b>2</b>Cada prenda trae su código QR.</li>
+      <li><b>3</b>Escaneás, sumás puntos y accedés a beneficios.</li>
+    </ul>
+    <div class="cam-actions">
+      <button type="button" class="cta" id="cam-go">Ver el drop</button>
+      <a href="#puntos">Cómo sumo puntos</a>
+    </div>
   </div>
 </section>
 
