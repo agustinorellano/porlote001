@@ -497,6 +497,20 @@ header nav#mainnav .menu div a{min-height:44px;font-size:16px}
 .news .co-posts{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;padding:0 16px 8px;margin:24px 0 16px}
 .news .co-post{flex:0 0 78%;scroll-snap-align:start}
 }
+/* Compartir una nota */
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0 22px}
+.share button,.share a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 20px;border-radius:999px;border:1.5px solid var(--ink);background:none;color:var(--ink);font:inherit;font-size:14px;text-decoration:none;cursor:pointer}
+.share button{background:var(--ink);color:var(--bg)}
+.share svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.share span{font-size:13px;color:var(--muted)}
+/* Barra de desplazamiento fina, redondeada y sin flechas */
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(110,102,90,.55);border:3px solid transparent;border-radius:999px;background-clip:padding-box;min-height:40px}
+::-webkit-scrollbar-thumb:hover{background:#c9932b;border-width:2px;background-clip:padding-box}
+::-webkit-scrollbar-button{display:none;width:0;height:0}
+dialog::-webkit-scrollbar-track{margin:20px 0}
+@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:rgba(110,102,90,.55) transparent}}
 </style>
 </head>
 <body>
@@ -664,6 +678,11 @@ header nav#mainnav .menu div a{min-height:44px;font-size:16px}
   </div>
   </div>
   <div id="post-body"></div>
+  <div class="share">
+    <button type="button" id="share-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg>Compartir</button>
+    <a id="share-wa" target="_blank" rel="noopener">WhatsApp</a>
+    <span id="share-msg" role="status"></span>
+  </div>
   <h3>Comentarios</h3>
   <ul id="post-list"></ul>
   <form id="post-form">
@@ -1142,13 +1161,14 @@ $('#scan').onsubmit = e => {
 
 function route(){
   const [page, code] = location.hash.slice(1).split('/');
-  const id = ['q','escanear','mi-cuenta'].includes(page) ? 'puntos' : ['puntos','etiquetas','gorras','comunidad'].includes(page) ? page : 'drop';
+  const id = ['q','escanear','mi-cuenta'].includes(page) ? 'puntos' : page === 'nota' ? 'comunidad' : ['puntos','etiquetas','gorras','comunidad'].includes(page) ? page : 'drop';
   document.querySelectorAll('main').forEach(m => m.hidden = m.id !== id);
   $('#hero').hidden = $('#how').hidden = $('#faq').hidden = $('#news').hidden = $('#ig').hidden = id !== 'drop';
   scrollTo(0, 0);
   document.querySelectorAll('nav a').forEach(a => a.toggleAttribute('aria-current', false));
-  $(`nav a[href="#${id === 'puntos' ? 'puntos' : page}"]`)?.setAttribute('aria-current', 'page');
+  $(`nav a[href="#${id === 'puntos' ? 'puntos' : page === 'nota' ? 'comunidad' : page}"]`)?.setAttribute('aria-current', 'page');
   if (code) $('#code').value = code;
+  if (page === 'nota') requestAnimationFrame(() => $('#co-posts [data-post="' + Number(code) + '"]')?.click());
   if (page === 'q') $('#scan').requestSubmit();
   if (page === 'q') requestAnimationFrame(() => $('#result').scrollIntoView({block:'center'}));
   if (page === 'mi-cuenta') requestAnimationFrame(() => $(me.name ? '#mine' : '#locked').scrollIntoView());
@@ -1291,8 +1311,21 @@ document.querySelectorAll('.co-post').forEach(b => b.onclick = () => {
   $('#post-body').replaceChildren(...x.body.map(t => Object.assign(document.createElement('p'), {textContent:t})));
   $('#post-text').value = '';
   comments();
+  $('#share-wa').href = 'https://wa.me/?text=' + encodeURIComponent(x.title + ' ' + postLink(reading));
+  $('#share-msg').textContent = '';
   $('#post').showModal();
 });
+// Compartir: cada nota tiene su propio link (#nota/número)
+const postLink = i => (location.protocol.startsWith('http') ? location.origin + location.pathname : SITE) + '#nota/' + i;
+$('#share-btn').onclick = async () => {
+  const url = postLink(reading), title = POSTS[reading].title;
+  if (navigator.share){
+    try { await navigator.share({title, url}); return; }
+    catch (err){ if (err.name === 'AbortError') return; }
+  }
+  try { await navigator.clipboard.writeText(url); $('#share-msg').textContent = 'Link copiado.'; }
+  catch { $('#share-msg').textContent = url; }
+};
 $('#post-close').onclick = () => $('#post').close();
 $('#post-form').onsubmit = e => {
   e.preventDefault();
