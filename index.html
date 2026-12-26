@@ -603,6 +603,27 @@ header nav#mainnav .menu div{display:flex;flex-direction:column;gap:2px;padding:
 header nav#mainnav>a,header nav#mainnav .menu div a{display:flex;align-items:center;justify-content:flex-start;min-height:48px;margin:0;padding:0 20px;border-radius:999px;font-size:17px}
 header nav#mainnav a[href="#gorras"]::after{content:"Pronto";margin-left:auto;font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.6}
 }
+/* Sección de campaña con video */
+.campaign{display:flex;align-items:center;justify-content:center;gap:clamp(32px,7vw,110px);padding:56px 24px;background:#161616;color:#efe5c9}
+.campaign[hidden]{display:none}
+.cam-video{position:relative;flex:none;height:min(720px,calc(100svh - 150px));min-height:460px;aspect-ratio:9/16;border-radius:28px;overflow:hidden}
+.cam-video video{display:block;width:100%;height:100%;object-fit:cover}
+.cam-pause{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(22,22,22,.6);color:#efe5c9;font-size:12px}
+.cam-copy{max-width:420px}
+.cam-copy .label{margin:0 0 10px;color:#c9932b}
+.cam-copy h2{margin:0 0 14px;font-size:clamp(36px,5vw,68px);line-height:1.05}
+.cam-copy p{margin:0 0 24px;line-height:1.6;opacity:.75}
+.cam-copy .cta{width:max-content;margin:0;padding-left:34px;padding-right:34px;background:#efe5c9;color:#161616}
+@media (max-width:800px){
+.campaign{display:block;position:relative;padding:0}
+.cam-video{width:100%;height:min(82svh,177.8vw);min-height:0;aspect-ratio:auto;border-radius:0}
+.cam-copy{position:absolute;left:0;right:0;bottom:0;max-width:none;padding:90px 20px 24px;background:linear-gradient(transparent,rgba(12,12,12,.72) 45%,rgba(12,12,12,.92));text-shadow:0 1px 6px rgba(0,0,0,.6);pointer-events:none}
+.cam-copy .cta{text-shadow:none}
+.cam-copy .label{color:#e0ac45}
+.cam-copy h2{font-size:34px;margin-bottom:8px}
+.cam-copy p{font-size:13px;margin-bottom:14px}
+.cam-copy .cta{pointer-events:auto}
+}
 </style>
 </head>
 <body>
@@ -656,6 +677,19 @@ header nav#mainnav a[href="#gorras"]::after{content:"Pronto";margin-left:auto;fo
   </section>
   <aside id="panel" aria-live="polite"></aside>
 </main>
+
+<section id="campaign" class="campaign" aria-labelledby="cam-title">
+  <div class="cam-video">
+    <video id="cam" src="campana.mp4" poster="campana.webp" muted loop playsinline preload="metadata" aria-label="Video de campaña: modelo cruzando la calle con la remera blanco hueso"></video>
+    <button type="button" class="cam-pause" id="cam-pause" aria-label="Pausar el video">&#10074;&#10074;</button>
+  </div>
+  <div class="cam-copy">
+    <p class="label">Lote 003 · Blanco hueso</p>
+    <h2 id="cam-title">Hecho por lote.</h2>
+    <p>Sale por tandas y cada prenda trae su código.</p>
+    <button type="button" class="cta" id="cam-go">Ver el drop</button>
+  </div>
+</section>
 
 <section id="how" class="how" aria-labelledby="how-title">
   <h2 id="how-title">Cada compra te da algo más.</h2>
@@ -1261,7 +1295,7 @@ function route(){
   const [page, code] = location.hash.slice(1).split('/');
   const id = ['q','escanear','mi-cuenta'].includes(page) ? 'puntos' : page === 'nota' ? 'comunidad' : ['puntos','etiquetas','gorras','comunidad'].includes(page) ? page : 'drop';
   document.querySelectorAll('main').forEach(m => m.hidden = m.id !== id);
-  $('#hero').hidden = $('#how').hidden = $('#faq').hidden = $('#news').hidden = $('#ig').hidden = id !== 'drop';
+  $('#hero').hidden = $('#how').hidden = $('#campaign').hidden = $('#faq').hidden = $('#news').hidden = $('#ig').hidden = id !== 'drop';
   scrollTo(0, 0);
   document.querySelectorAll('nav a').forEach(a => a.toggleAttribute('aria-current', false));
   $(`nav a[href="#${id === 'puntos' ? 'puntos' : page === 'nota' ? 'comunidad' : page}"]`)?.setAttribute('aria-current', 'page');
@@ -1538,6 +1572,20 @@ prevStep.onclick = () => moveStep(-1);
 nextStep.onclick = () => moveStep(1);
 stepRow.addEventListener('scroll', stepArrows, {passive:true});
 new ResizeObserver(stepArrows).observe(stepRow);
+
+// Video de campaña: corre sin sonido y solo mientras se ve
+const cam = $('#cam'), camBtn = $('#cam-pause');
+let camOn = !calm, camSeen = false;
+cam.muted = true;
+function camSync(){
+  if (camOn && camSeen && !document.hidden) cam.play().catch(() => {}); else cam.pause();
+  camBtn.textContent = camOn ? '❚❚' : '▶';
+  camBtn.setAttribute('aria-label', camOn ? 'Pausar el video' : 'Reproducir el video');
+}
+camBtn.onclick = () => { camOn = !camOn; camSync(); };
+new IntersectionObserver(([e]) => { camSeen = e.isIntersecting; camSync(); }, {threshold:.25}).observe(cam);
+document.addEventListener('visibilitychange', camSync);
+$('#cam-go').onclick = () => $('#drop').scrollIntoView({behavior: calm ? 'auto' : 'smooth'});
 
 // Desplegable de productos
 const menu = $('.menu');
