@@ -486,6 +486,17 @@ header nav#mainnav .menu div a{min-height:44px;font-size:16px}
 .intro h2::before{content:"";width:8px;height:8px;border-radius:50%;background:#c9932b}
 .intro p{margin:0;font-size:13px}
 .stage{margin-top:4px}
+/* Novedades en el inicio */
+.news{padding:64px 24px 24px;text-align:center}
+.news .tag{display:inline-flex;align-items:center;gap:10px;margin:0;padding:10px 20px;border-radius:999px;background:#161616;color:#efe5c9;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.news .tag::before{content:"";width:8px;height:8px;border-radius:50%;background:#c9932b}
+.news .co-posts{max-width:992px;margin:28px auto 24px;text-align:left}
+.news-more{display:inline-flex;align-items:center;min-height:44px;padding:0 26px;border-radius:999px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-size:14px}
+@media (max-width:800px){
+.news{padding:48px 0 16px}
+.news .co-posts{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;padding:0 16px 8px;margin:24px 0 16px}
+.news .co-post{flex:0 0 78%;scroll-snap-align:start}
+}
 </style>
 </head>
 <body>
@@ -739,6 +750,12 @@ header nav#mainnav .menu div a{min-height:44px;font-size:16px}
   <button class="cta noprint" id="print">Imprimir</button>
   <div id="labels"></div>
 </main>
+
+<section id="news" class="news" aria-labelledby="news-title">
+  <h2 class="tag" id="news-title">Novedades</h2>
+  <div class="co-posts" id="news-posts"></div>
+  <a class="news-more" href="#comunidad">Ver comunidad</a>
+</section>
 
 <section id="faq" class="faq" aria-labelledby="faq-title">
   <h2 id="faq-title">Preguntas frecuentes</h2>
@@ -1127,7 +1144,7 @@ function route(){
   const [page, code] = location.hash.slice(1).split('/');
   const id = ['q','escanear','mi-cuenta'].includes(page) ? 'puntos' : ['puntos','etiquetas','gorras','comunidad'].includes(page) ? page : 'drop';
   document.querySelectorAll('main').forEach(m => m.hidden = m.id !== id);
-  $('#hero').hidden = $('#how').hidden = $('#faq').hidden = $('#ig').hidden = id !== 'drop';
+  $('#hero').hidden = $('#how').hidden = $('#faq').hidden = $('#news').hidden = $('#ig').hidden = id !== 'drop';
   scrollTo(0, 0);
   document.querySelectorAll('nav a').forEach(a => a.toggleAttribute('aria-current', false));
   $(`nav a[href="#${id === 'puntos' ? 'puntos' : page}"]`)?.setAttribute('aria-current', 'page');
@@ -1252,6 +1269,7 @@ const POSTS = [
    body:['Lavala del revés y con agua fría.', 'Secala a la sombra y no planches sobre la estampa.']}
 ];
 $('#co-posts').innerHTML = POSTS.map((x, i) => `<button type="button" class="co-post" data-post="${i}"><img src="${x.img}" alt="" loading="lazy"><span class="co-cover"><span class="label">${x.tag}</span><b>${x.title}</b></span></button>`).join('');
+$('#news-posts').innerHTML = $('#co-posts').innerHTML;
 let reading = 0;
 function comments(){
   const list = (me.notes || {})[reading] || [];
