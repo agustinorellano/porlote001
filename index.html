@@ -641,6 +641,55 @@ header nav#mainnav a[href="#gorras"]::after{content:"Pronto";margin-left:auto;fo
 .co-stamp{top:14px;right:16px}.co-stamp i{width:60px;height:24px}
 }
 @media (prefers-reduced-motion:reduce){.co-banner h1 .script{animation:none}}
+/* Vista detalle */
+#look{padding:12px}
+#look .bar button{min-width:40px;min-height:40px;padding:0 16px;border:1px solid var(--line);border-radius:999px}
+#look .bar h2{font-size:18px}
+.lk-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:12px;margin-top:12px}
+.lk-stage{display:flex;flex-direction:column;min-width:0;min-height:0;padding:12px;border-radius:24px;background:radial-gradient(60% 55% at 50% 45%,rgba(255,255,255,.55),transparent)}
+.lk-sides{align-self:center;display:flex;gap:4px;margin-top:8px;padding:4px;border-radius:999px;background:var(--paper)}
+.lk-sides[hidden]{display:none}
+.lk-sides button{min-height:40px;padding:0 22px;border-radius:999px;font-size:13px}
+.lk-sides button[aria-pressed=true]{background:var(--ink);color:#fff}
+.lk-side{display:flex;flex-direction:column;gap:10px;min-height:0;overflow:auto;padding:24px 22px;border-radius:24px;background:var(--paper)}
+.lk-side .label{margin:6px 0 0}
+#lk-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+#lk-list button{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:8px 12px;border-radius:14px;border:1px solid var(--line);text-align:left;font-size:13px;line-height:1.35}
+#lk-list b{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:11px}
+#lk-list button[aria-pressed=true]{border-color:#c9932b;background:var(--bg)}
+#lk-list button[aria-pressed=true] b{background:#c9932b;color:#161616}
+#look #tip{text-align:left;font-size:13px;margin:0}
+.lk-sizes{display:flex;gap:8px}
+.lk-sizes button{min-width:48px;height:40px;border:1px solid var(--line);border-radius:30px;font-size:12px}
+.lk-sizes button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+#lk-add{width:100%;flex:none;margin:6px 0 0}
+#lk-msg{margin:0;font-size:12px;text-align:center}
+#look .pin{width:24px;height:24px;margin:-12px;font-size:11px}
+#look .pin::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid rgba(255,255,255,.9);animation:pin-wave 2s ease-out infinite}
+#look .pin.active{background:#c9932b}
+@keyframes pin-wave{from{transform:scale(.8);opacity:1}to{transform:scale(1.5);opacity:0}}
+@media (prefers-reduced-motion:reduce){#look .pin::after{animation:none;opacity:0}}
+@media (max-width:800px){
+#look{padding:8px}
+#look .bar{gap:6px}
+#look .bar h2{font-size:14px;min-width:0}
+#look #zoom{display:none}
+#look .bar button{padding:0 10px}
+.lk-body{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:8px;margin-top:8px}
+.lk-stage{padding:0}
+.lk-side{gap:8px;padding:12px 14px;border-radius:20px;max-height:40dvh}
+#lk-list,.lk-side .label{display:none}
+#look #tip{text-align:center;font-size:12px}
+.lk-sizes{justify-content:center}
+}
+/* Portada de Comunidad sin fondo */
+.co-head.co-banner{margin:0;padding:24px 16px 28px;border-radius:0;overflow:visible;background:none;color:var(--ink)}
+.co-banner h1 .script{font-size:clamp(56px,6vw,88px)}
+.co-banner .co-sub{color:#5f584e;opacity:1}
+@media (max-width:600px){.co-head.co-banner{margin:0;padding:16px 12px 20px}.co-banner h1 .script{font-size:52px}}
+/* Título de Comunidad: tamaño original, letra manuscrita */
+.co-head.co-banner .script{font-size:clamp(34px,5vw,46px);gap:4px}
+.co-head.co-banner{padding:16px 16px 20px}
 </style>
 </head>
 <body>
@@ -858,15 +907,29 @@ header nav#mainnav a[href="#gorras"]::after{content:"Pronto";margin-left:auto;fo
   <button type="button" class="close">Seguir mirando</button>
 </dialog>
 <dialog id="look" aria-labelledby="look-name">
-  <div class="bar"><h2 id="look-name"></h2><button id="zoom" aria-pressed="false">Acercar</button><button id="close">Cerrar ✕</button></div>
-  <div class="view" id="view"><div class="fig" id="fig"></div></div>
-  <p class="muted" id="tip" role="status"></p>
+  <div class="bar"><h2 id="look-name"></h2><button type="button" id="lk-prev" aria-label="Lote anterior">&#8249;</button><button type="button" id="lk-next" aria-label="Lote siguiente">&#8250;</button><button id="zoom" aria-pressed="false">Acercar</button><button id="close">Cerrar ✕</button></div>
+  <div class="lk-body">
+    <div class="lk-stage">
+      <div class="view" id="view"><div class="fig" id="fig"></div></div>
+      <div class="lk-sides" id="lk-sides" role="group" aria-label="Girar la prenda">
+        <button type="button" data-back="0">Frente</button>
+        <button type="button" data-back="1">Espalda</button>
+      </div>
+    </div>
+    <div class="lk-side">
+      <p class="label">Detalles</p>
+      <ol id="lk-list"></ol>
+      <p class="muted" id="tip" role="status"></p>
+      <p class="label">Talle</p>
+      <div class="lk-sizes" id="lk-sizes"></div>
+      <button type="button" class="cta" id="lk-add"></button>
+      <p class="muted" id="lk-msg" role="status"></p>
+    </div>
+  </div>
 </dialog>
 
 <main id="comunidad" class="community" hidden>
   <div class="co-head co-banner">
-    <div class="co-stamp" aria-hidden="true"><i></i>LOTE 002</div>
-    <p class="co-kicker">Por Lote</p>
     <h1><span class="script">Comunidad</span></h1>
     <p class="co-sub">Los lotes en la calle. Arrastrá para girar.</p>
   </div>
@@ -1643,20 +1706,70 @@ function zoomTo(on, x = 50, y = 30){
   $('#zoom').textContent = on ? 'Alejar' : 'Acercar';
   $('#zoom').setAttribute('aria-pressed', on);
 }
-function openLook(){
+function renderLook(){
   const l = lots[index];
-  if (l.soon) return;
-  playing = false; schedule();
   const photo = mode === 'body' && l.photo;
   const only = !photo && l.solo;
+  const set = pins[only ? 'solo' : l.mini ? (photo ? 'photo' : 'draw') + (l.back ? 'MiniBack' : 'Mini') :l.photoBack ?(photo ? 'photo' : 'draw') + (l.back ? 'Back' : 'Front') :photo ? 'photo' : l.script ? 'script' : 'draw'];
   fig.style.setProperty('--ratio', photo ? 941 / 1672 : only ? 1316 / 1185 : 400 / 420);
   fig.innerHTML = (photo ? `<img src="${src(l)}" alt="Remera ${l.color.toLowerCase()}, ${l.name}" draggable="false">` : only ? `<img src="${l.solo}" alt="Remera ${l.color.toLowerCase()} sola, ${l.name}" draggable="false">` : shirt(l))
-    + pins[only ? 'solo' : l.mini ? (photo ? 'photo' : 'draw') + (l.back ? 'MiniBack' : 'Mini') :l.photoBack ?(photo ? 'photo' : 'draw') + (l.back ? 'Back' : 'Front') :photo ? 'photo' : l.script ? 'script' : 'draw'].map(([x, y, t], i) => `<button class="pin" style="left:${x}%;top:${y}%" data-x="${x}" data-y="${y}" data-t="${t}" aria-label="${t}">${i + 1}</button>`).join('');
+    + set.map(([x, y, t], i) => `<button class="pin" style="left:${x}%;top:${y}%" data-i="${i}" data-x="${x}" data-y="${y}" data-t="${t}" aria-label="${t}">${i + 1}</button>`).join('');
+  $('#lk-list').innerHTML = set.map(([, , t], i) => `<li><button type="button" data-i="${i}" aria-pressed="false"><b>${i + 1}</b>${t}</button></li>`).join('');
   $('#look-name').textContent = `${l.name} · ${l.color}`;
-  $('#tip').textContent = 'Tocá la remera para acercar, o un número para ver el detalle.';
+  $('#lk-sides').hidden = !l.photoBack;
+  document.querySelectorAll('#lk-sides button').forEach(b => b.setAttribute('aria-pressed', !!+b.dataset.back === !!l.back));
+  $('#tip').textContent = l.photoBack ? 'Deslizá para girarla. Tocá un número para acercar.' : 'Tocá la remera o un número para acercar.';
+  buyLook();
   zoomTo(false);
+}
+function buyLook(){
+  $('#lk-sizes').innerHTML = SIZES.map(s => `<button type="button" data-s="${s}" aria-pressed="${s === size}">${s}</button>`).join('');
+  $('#lk-add').textContent = cta();
+  $('#lk-msg').textContent = 'Preventa: producimos según los pedidos.';
+}
+function openLook(){
+  if (lots[index].soon) return;
+  playing = false; schedule();
+  renderLook();
   look.showModal();
 }
+// detalle elegido: desde la lista o desde un número sobre la foto
+function detail(i){
+  const p = fig.querySelector(`.pin[data-i="${i}"]`);
+  $('#tip').textContent = p.dataset.t;
+  fig.querySelectorAll('.pin').forEach(x => x.classList.toggle('active', x === p));
+  document.querySelectorAll('#lk-list button').forEach(x => x.setAttribute('aria-pressed', x.dataset.i === String(i)));
+  zoomTo(true, p.dataset.x, p.dataset.y);
+}
+// giro de frente a espalda, también en la pasarela
+function turnLook(){
+  const l = lots[index];
+  if (!l.photoBack) return;
+  zoomTo(false);
+  const swap = () => { l.back = !l.back; items[index].innerHTML = art(l); syncView(); render(); renderLook(); };
+  if (calm) return swap();
+  fig.animate([{transform:'rotateY(0deg)'}, {transform:'rotateY(90deg)'}], {duration:180, easing:'ease-in'}).onfinish = () => {
+    swap();
+    fig.animate([{transform:'rotateY(-90deg)'}, {transform:'rotateY(0deg)'}], {duration:220, easing:'ease-out'});
+  };
+}
+function stepLook(d){
+  const open = lots.map((l, i) => i).filter(i => !lots[i].soon);
+  go(open[(open.indexOf(index) + d + open.length) % open.length]);
+  playing = false; schedule();
+  renderLook();
+}
+$('#lk-prev').onclick = () => stepLook(-1);
+$('#lk-next').onclick = () => stepLook(1);
+$('#lk-sides').onclick = e => { const b = e.target.closest('button'); if (b && !!+b.dataset.back !== !!lots[index].back) turnLook(); };
+$('#lk-list').onclick = e => { const b = e.target.closest('button'); if (b) detail(b.dataset.i); };
+$('#lk-sizes').onclick = e => { const b = e.target.closest('button'); if (b){ size = b.dataset.s; buyLook(); panel(); } };
+$('#lk-add').onclick = () => {
+  const l = lots[index], it = me.cart.find(x => x.code === l.code && x.size === size);
+  if (it) it.qty++; else me.cart.push({code:l.code, size, qty:1});
+  save();
+  $('#lk-msg').textContent = `Agregado al carrito: ${l.color.toLowerCase()}, talle ${size}.`;
+};
 // posición del puntero en % de la figura sin ampliar
 function at(e){
   const r = view.getBoundingClientRect();
@@ -1669,10 +1782,15 @@ view.onpointermove = e => {
   if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 8) moved = true;
   if (view.classList.contains('zoomed') && (e.pointerType === 'mouse' || down)) fig.style.transformOrigin = at(e).map(v => v + '%').join(' ');
 };
-view.onpointerup = view.onpointercancel = () => down = null;
+view.onpointerup = e => {
+  // deslizar de costado sin estar acercado gira la prenda
+  if (down && !view.classList.contains('zoomed') && Math.abs(e.clientX - down[0]) > 50) turnLook();
+  down = null;
+};
+view.onpointercancel = () => down = null;
 view.onclick = e => {
   const p = e.target.closest('.pin');
-  if (p){ $('#tip').textContent = p.dataset.t; zoomTo(true, p.dataset.x, p.dataset.y); return; }
+  if (p) return detail(p.dataset.i);
   if (!moved) zoomTo(!view.classList.contains('zoomed'), ...at(e));
 };
 $('#zoom').onclick = () => zoomTo(!view.classList.contains('zoomed'));
