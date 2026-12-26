@@ -480,6 +480,12 @@ header nav#mainnav .menu div{position:static;box-shadow:none;background:none;pad
 header nav#mainnav .menu div a{min-height:44px;font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){header nav#mainnav,.burger i{transition:none}}
+/* Título de productos como etiqueta, sin superponerse con las prendas */
+.intro{position:static;display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 16px 0;text-align:center}
+.intro h2{display:inline-flex;align-items:center;gap:10px;margin:0;padding:10px 20px;border-radius:999px;background:#161616;color:#efe5c9;font-size:12px;line-height:1.2;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.intro h2::before{content:"";width:8px;height:8px;border-radius:50%;background:#c9932b}
+.intro p{margin:0;font-size:13px}
+.stage{margin-top:4px}
 </style>
 </head>
 <body>
