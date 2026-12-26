@@ -586,6 +586,23 @@ aside:has(.pieces) .pieces li{padding-top:9px;padding-bottom:9px}
 .how h3{font-size:14px;margin:8px 0 4px}
 .how li p{font-size:12px;line-height:1.5}
 }
+/* Flechas de los pasos (solo celular) */
+.how-arrows{display:none}
+@media (max-width:600px){
+.how-arrows{display:flex;justify-content:center;gap:12px;margin:0 0 16px}
+.how-arrows button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(239,229,201,.45);background:none;color:#efe5c9;cursor:pointer;transition:opacity .25s}
+.how-arrows button:disabled{opacity:.3;cursor:default}
+.how-arrows svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+}
+/* Menú del celular: lista simple, sin el título "Productos" y con un solo ítem marcado */
+@media (max-width:600px){
+header nav#mainnav{gap:2px;padding:14px 12px 16px}
+header nav#mainnav::before{margin-bottom:8px}
+header nav#mainnav .menu summary{display:none}
+header nav#mainnav .menu div{display:flex;flex-direction:column;gap:2px;padding:0;margin:0}
+header nav#mainnav>a,header nav#mainnav .menu div a{display:flex;align-items:center;justify-content:flex-start;min-height:48px;margin:0;padding:0 20px;border-radius:999px;font-size:17px}
+header nav#mainnav a[href="#gorras"]::after{content:"Pronto";margin-left:auto;font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.6}
+}
 </style>
 </head>
 <body>
@@ -649,6 +666,10 @@ aside:has(.pieces) .pieces li{padding-top:9px;padding-bottom:9px}
     <li><b>3</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.9l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z"/></svg><h3>Juntás puntos</h3><p>Por comprar, escanear, subir tu foto y votar. Con 100 tenés un descuento.</p></li>
     <li><b>4</b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/></svg><h3>Elegís lo que viene</h3><p>Votás el próximo color. El que gana, se produce.</p></li>
   </ol>
+  <div class="how-arrows">
+    <button type="button" id="how-prev" aria-label="Paso anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" id="how-next" aria-label="Paso siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
   <button type="button" class="cta how-go" id="how-go">Ver los productos</button>
 </section>
 
@@ -1498,6 +1519,18 @@ addEventListener('keydown', e => { if (e.key === 'Escape') sheet(false); });
 // Los detalles quedan abiertos en computadora y plegados en celular
 const wide = matchMedia('(min-width:801px)');
 wide.addEventListener('change', e => { const s = $('.specs'); if (s) s.open = e.matches; });
+
+// Flechas de los pasos en celular
+const stepRow = $('#how ol'), prevStep = $('#how-prev'), nextStep = $('#how-next');
+const stepArrows = () => {
+  prevStep.disabled = stepRow.scrollLeft < 8;
+  nextStep.disabled = stepRow.scrollLeft > stepRow.scrollWidth - stepRow.clientWidth - 8;
+};
+const moveStep = dir => stepRow.scrollBy({left: dir * (stepRow.querySelector('li').offsetWidth + 12), behavior: calm ? 'auto' : 'smooth'});
+prevStep.onclick = () => moveStep(-1);
+nextStep.onclick = () => moveStep(1);
+stepRow.addEventListener('scroll', stepArrows, {passive:true});
+new ResizeObserver(stepArrows).observe(stepRow);
 
 // Desplegable de productos
 const menu = $('.menu');
