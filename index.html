@@ -572,6 +572,20 @@ aside:has(.pieces) .info details[open] summary::after{content:"−"}
 aside:has(.pieces) .pieces{margin:0 0 10px;font-size:13px}
 aside:has(.pieces) .pieces li{padding-top:9px;padding-bottom:9px}
 }
+/* Pasos en celular: chicos y deslizables de costado */
+@media (max-width:600px){
+.how{padding:40px 0 36px}
+.how h2{font-size:24px;padding:0 20px}
+.how>p{font-size:13px;padding:0 24px}
+.how ol{display:flex;max-width:none;margin:16px 0 14px;padding:12px 16px 12px;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;scrollbar-width:none}
+.how ol::-webkit-scrollbar{display:none}
+.how ol::before{display:none}
+.how li{flex:0 0 62%;scroll-snap-align:start;margin-top:14px;padding:26px 14px 16px;border-radius:18px}
+.how b{top:-14px;width:30px;height:30px;font-size:12px}
+.how li svg{width:24px;height:24px}
+.how h3{font-size:14px;margin:8px 0 4px}
+.how li p{font-size:12px;line-height:1.5}
+}
 </style>
 </head>
 <body>
