@@ -103,7 +103,7 @@ th,td{text-align:left;padding:8px 0;border-bottom:1px solid var(--line)}
 .co-stage ul{list-style:none;margin:0;padding:0;position:absolute;inset:0;transform-style:preserve-3d}
 .co-stage li{position:absolute;left:50%;top:50%;width:clamp(210px,22vw,320px)}
 .co-stage figure{margin:0;position:relative}
-.co-stage img{display:block;width:100%;height:clamp(260px,calc(100svh - 390px),427px);object-position:50% 12%;object-fit:cover;border-radius:22px;background:var(--paper)}
+.co-stage img,.co-stage video{display:block;width:100%;height:clamp(260px,calc(100svh - 390px),427px);object-position:50% 12%;object-fit:cover;border-radius:22px;background:var(--paper)}
 .co-stage figcaption{position:absolute;left:12px;bottom:12px;font-size:12px;padding:6px 12px;border-radius:20px;background:rgba(22,22,22,.75);color:#efe5c9}
 .co-arrows{display:flex;justify-content:center;gap:12px}
 .co-arrows button{width:46px;height:46px;border-radius:50%;border:1px solid var(--ink)}
@@ -819,6 +819,7 @@ header nav#mainnav a[href="#gorras"]::after{content:"Pronto";margin-left:auto;fo
   </div>
   <div class="co-stage" id="co-stage" tabindex="0" aria-label="Fotos de los lotes. Usá las flechas">
     <ul id="co-track">
+      <li><figure><video src="lote-002-video.mp4" poster="lote-002-video.webp" muted loop playsinline preload="metadata" aria-label="Video: modelo caminando con la remera verde oliva"></video><figcaption>Lote 002 · En movimiento</figcaption></figure></li>
       <li><figure><img src="lote-002-calle.webp" alt="Remera verde oliva cruzando la calle" draggable="false"><figcaption>Lote 002 · En la calle</figcaption></figure></li>
       <li><figure><img src="hero.webp" alt="Modelo sentado en el asfalto con la remera verde oliva" draggable="false"><figcaption>Lote 002 · Verde oliva</figcaption></figure></li>
       <li><figure><img src="hero-2.webp" alt="Espalda de la remera blanco hueso en la calle" draggable="false"><figcaption>Hecho por lote</figcaption></figure></li>
@@ -1343,10 +1344,14 @@ const curve = $('#co-stage'), originals = [...$('#co-track').children];
 for (let r = 0; r < 2; r++) originals.forEach(o => {
   const copy = o.cloneNode(true);
   copy.setAttribute('aria-hidden', 'true');
-  copy.querySelector('img').alt = '';
+  const pic = copy.querySelector('img'); if (pic) pic.alt = '';
   $('#co-track').append(copy);
 });
 const cards = [...$('#co-track').children], total = cards.length;
+// El video corre sin sonido, solo mientras se ve Comunidad
+const clips = [...$('#co-track').querySelectorAll('video')];
+clips.forEach(v => v.muted = true);
+setInterval(() => clips.forEach(v => { if (visible() && !calm) { if (v.paused) v.play().catch(() => {}); } else v.pause(); }), 500);
 let spot = 0, goal = 0, grab = null, hold = false;
 function bend(){
   const w = cards[0].offsetWidth;
