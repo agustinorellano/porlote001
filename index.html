@@ -415,6 +415,32 @@ header nav>a,header nav .menu summary{display:flex;align-items:center;min-height
 .menu div{left:0;right:auto}
 .menu div a{display:flex;align-items:center;min-height:40px;font-size:13px}
 }
+/* Pasos: entran en orden al llegar a la sección y después se van destacando */
+.how li{transition:transform .35s,background .35s,box-shadow .35s}
+.how li:hover,.how li.now{transform:translateY(-8px);background:#2e2c28;box-shadow:0 0 0 1px rgba(201,147,43,.7)}
+.how.wait li,.how.wait ol::before,.how.wait .how-go{opacity:0}
+.how.play li{animation:step-in .6s cubic-bezier(.2,.8,.3,1) backwards}
+.how.play li b{animation:step-num .55s cubic-bezier(.3,1.8,.4,1) backwards}
+.how.play li svg *{stroke-dasharray:100;animation:step-draw 1s ease-out backwards}
+.how.play ol::before{animation:step-line 1.4s .2s ease-in-out backwards}
+.how.play .how-go{animation:step-in .6s 1.5s backwards}
+.how.play li:nth-child(1),.how.play li:nth-child(1) *{animation-delay:.1s}
+.how.play li:nth-child(2),.how.play li:nth-child(2) *{animation-delay:.45s}
+.how.play li:nth-child(3),.how.play li:nth-child(3) *{animation-delay:.8s}
+.how.play li:nth-child(4),.how.play li:nth-child(4) *{animation-delay:1.15s}
+@keyframes step-in{from{opacity:0;transform:translateY(36px)}}
+@keyframes step-num{from{transform:translateX(-50%) scale(0)}}
+@keyframes step-draw{from{stroke-dashoffset:100}}
+@keyframes step-line{from{clip-path:inset(0 100% 0 0)}}
+@media (prefers-reduced-motion:reduce){.how li{transition:none}}
+/* Menú fijo y flotante */
+html{scroll-padding-top:90px}
+header{position:sticky;top:10px;z-index:3500;margin:10px 12px 0;border-radius:40px;border:1px solid var(--line);background:rgba(218,212,200,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 10px 30px rgba(20,16,10,.18)}
+.hero{height:calc(100svh - 80px);margin-top:2px}
+.phone{top:96px}
+@media (min-width:801px){.drop{height:calc(100svh - 88px)}}
+@media (max-width:800px){.hero{height:auto}.phone{top:0}}
+@media (max-width:600px){html{scroll-padding-top:128px}header{top:6px;margin:6px 8px 0;border-radius:26px}}
 </style>
 </head>
 <body>
@@ -1226,6 +1252,24 @@ document.querySelectorAll('.ig-grid button').forEach(b => b.onclick = () => {
   $('#ig-view').showModal();
 });
 $('#ig-close').onclick = () => $('#ig-view').close();
+
+// Pasos animados
+const how = $('#how'), howSteps = [...how.querySelectorAll('li')];
+if (!calm){
+  how.querySelectorAll('li svg *').forEach(s => s.setAttribute('pathLength', '100'));
+  how.classList.add('wait');
+  let turn = -1, cycle;
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && how.classList.contains('wait')){
+      how.classList.replace('wait', 'play');
+      // al terminar la entrada, se destaca un paso por vez
+      setTimeout(() => {
+        how.classList.remove('play');
+        cycle = setInterval(() => { turn = (turn + 1) % howSteps.length; howSteps.forEach((s, i) => s.classList.toggle('now', i === turn)); }, 1800);
+      }, 2400);
+    }
+  }, {threshold:.25}).observe(how);
+}
 
 // Desplegable de productos
 const menu = $('.menu');
