@@ -441,12 +441,52 @@ header{position:sticky;top:10px;z-index:3500;margin:10px 12px 0;border-radius:40
 @media (min-width:801px){.drop{height:calc(100svh - 88px)}}
 @media (max-width:800px){.hero{height:auto}.phone{top:0}}
 @media (max-width:600px){html{scroll-padding-top:128px}header{top:6px;margin:6px 8px 0;border-radius:26px}}
+/* Mis puntos: registro y cupones */
+#puntos .scanpage{padding-bottom:40px}
+.scanpage .label{margin:0 0 8px}
+.pt-locked{max-width:992px;margin:0 auto 72px;width:calc(100% - 48px);box-sizing:border-box;text-align:center;background:#161616;color:#efe5c9;border-radius:32px;padding:48px 24px}
+.pt-locked[hidden],#mine[hidden]{display:none}
+.pt-locked h2{margin:0 0 8px;font-size:clamp(24px,3vw,34px)}.pt-locked p{margin:0 0 24px;opacity:.75}
+.pt-locked .cta{width:max-content;margin:0 auto;display:block;padding-left:34px;padding-right:34px;background:#efe5c9;color:#161616}
+#mine .points{padding-top:24px;padding-bottom:24px}
+.pt-head h2{margin:0 0 4px;font-size:32px}
+.perks{max-width:992px;margin:0 auto;width:calc(100% - 48px);padding:24px 0 72px}
+.perks h2{margin:0 0 4px;font-size:26px}.perks p{margin:0 0 20px}
+.perks ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.perks li{display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:20px;border:1.5px dashed var(--line);font-size:13px;color:var(--muted)}
+.perks li b{font-size:16px;line-height:1.3}
+.perks li .label{margin:0}
+.perks li.open{background:var(--paper);border-color:#c9932b;color:var(--ink)}
+.perks code{font-size:13px;letter-spacing:.08em;background:var(--bg);padding:6px 10px;border-radius:8px}
+@media (max-width:900px){.perks ul{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.perks ul{grid-template-columns:1fr}}
+.burger{display:none}
+@media (max-width:600px){
+html{scroll-padding-top:80px}
+header{flex-wrap:nowrap;-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--bg);padding:6px 10px 6px 16px}
+header .tools{margin-left:auto}
+.burger{display:flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:0 11px;border-radius:50%;order:3}
+.burger i{display:block;height:2px;border-radius:2px;background:var(--ink);transition:transform .3s,opacity .2s}
+.burger[aria-expanded=true] i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded=true] i:nth-child(2){opacity:0}
+.burger[aria-expanded=true] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+header nav#mainnav{position:fixed;left:8px;right:8px;bottom:8px;top:auto;width:auto;margin:0;z-index:4000;flex-direction:column;align-items:stretch;gap:4px;padding:22px 16px 20px;border-radius:28px;background:var(--paper);box-shadow:0 -10px 40px rgba(0,0,0,.25);transform:translateY(calc(100% + 40px));visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.3,1),visibility 0s .35s;max-height:70svh;overflow:auto}
+header nav#mainnav.open{transform:none;visibility:visible;transition:transform .35s cubic-bezier(.2,.8,.3,1)}
+header nav#mainnav::before{content:"";align-self:center;width:40px;height:4px;border-radius:4px;background:var(--line);margin-bottom:10px;flex:none}
+header nav#mainnav>a,header nav#mainnav .menu summary{justify-content:flex-start;min-height:52px;padding:0 20px;font-size:18px}
+header nav#mainnav .menu{font-size:18px}
+header nav#mainnav .menu summary::after{content:""}
+header nav#mainnav .menu div{position:static;box-shadow:none;background:none;padding:0 0 0 16px;min-width:0}
+header nav#mainnav .menu div a{min-height:44px;font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){header nav#mainnav,.burger i{transition:none}}
 </style>
 </head>
 <body>
 <header>
   <a class="brand" href="#drop">Por Lote</a>
-  <nav><details class="menu"><summary>Productos</summary><div><a href="#remeras">Remeras</a><a href="#gorras">Gorras</a></div></details><a href="#escanear">Escanear</a><a href="#comunidad">Comunidad</a><a href="#puntos">Mis puntos</a></nav>
+  <nav id="mainnav"><details class="menu"><summary>Productos</summary><div><a href="#remeras">Remeras</a><a href="#gorras">Gorras</a></div></details><a href="#comunidad">Comunidad</a><a href="#puntos">Mis puntos</a></nav>
+  <button type="button" id="burger" class="burger" aria-label="Abrir el menú" aria-expanded="false" aria-controls="mainnav"><i></i><i></i><i></i></button>
   <div class="tools">
     <button id="user" aria-label="Mi cuenta"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span id="user-name"></span></button>
     <button id="bag" aria-label="Carrito"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span id="bag-n" hidden></span></button>
@@ -512,8 +552,12 @@ header{position:sticky;top:10px;z-index:3500;margin:10px 12px 0;border-radius:40
   <p><a href="#remeras">Ver remeras →</a></p>
 </main>
 
-<main id="escanear" class="scanpage" hidden>
+
+
+<main id="puntos" hidden>
+  <section class="scanpage" aria-label="Cómo funciona">
   <div>
+    <p class="label">Cómo funciona</p>
     <h1>Escaneá el QR de tu remera y sumá puntos.</h1>
     <ol class="ph-steps">
       <li><button type="button" data-ph="0" aria-current="true"><b>Escaneás</b><span>Con la cámara del celular, sin descargar nada.</span></button></li>
@@ -555,29 +599,42 @@ header{position:sticky;top:10px;z-index:3500;margin:10px 12px 0;border-radius:40
       <p class="muted">Valor del descuento: a completar</p>
     </div>
   </div>
-</main>
+</section>
 
-<main id="puntos" class="points" hidden>
-  <div class="pt-head">
-    <h1>Mis puntos.</h1>
-    <p id="who"></p>
+  <section class="pt-locked" id="locked">
+    <h2>Tus puntos y beneficios.</h2>
+    <p>Registrate para ver tu puntaje, tus cupones y todo lo que vas sumando.</p>
+    <button type="button" class="cta" id="join">Crear mi cuenta</button>
+  </section>
+
+  <div id="mine" hidden>
+    <div class="points">
+      <div class="pt-head">
+        <h2>Mis puntos.</h2>
+        <p id="who"></p>
+      </div>
+      <section class="pt-score" aria-label="Tu puntaje">
+        <div class="pt-ring" id="ring"><div><span id="score">0</span><small>de 100</small></div></div>
+        <p class="pt-reward" id="reward"></p>
+        <p class="pt-sub" id="reward-sub"></p>
+      </section>
+      <section class="card pt-log">
+        <h2>Movimientos</h2>
+        <ul id="log"></ul>
+      </section>
+      <section class="card pt-ways">
+        <h2>Cómo sumar</h2>
+        <ul id="ways"></ul>
+        <button class="cta" id="photo">Simular foto compartida</button>
+        <button id="reset" class="muted">Reiniciar la demo</button>
+      </section>
+    </div>
+    <section class="perks" aria-labelledby="perks-title">
+      <h2 id="perks-title">Cupones y beneficios.</h2>
+      <p class="muted">Son de ejemplo: los valores y condiciones están por definir.</p>
+      <ul id="perks"></ul>
+    </section>
   </div>
-  <section class="pt-score" aria-label="Tu puntaje">
-    <div class="pt-ring" id="ring"><div><span id="score">0</span><small>de 100</small></div></div>
-    <p class="pt-reward" id="reward"></p>
-    <p class="pt-sub" id="reward-sub"></p>
-    <button class="cta" id="join">Crear mi cuenta</button>
-  </section>
-  <section class="card pt-log">
-    <h2>Movimientos</h2>
-    <ul id="log"></ul>
-  </section>
-  <section class="card pt-ways">
-    <h2>Cómo sumar</h2>
-    <ul id="ways"></ul>
-    <button class="cta" id="photo">Simular foto compartida</button>
-    <button id="reset" class="muted">Reiniciar la demo</button>
-  </section>
 </main>
 
 <dialog id="post" class="sheet" aria-labelledby="post-title">
@@ -1009,6 +1066,9 @@ function save(){
   $('#photo').disabled = me.photo;
   $('#user-name').textContent = me.name.split(' ')[0];
   showPoints(); showRef();
+  $('#mine').hidden = !me.name;
+  $('#locked').hidden = !!me.name;
+  showPerks();
   $('#join').hidden = !!me.name;
   const total = me.cart.reduce((s, x) => s + x.qty, 0);
   $('#bag-n').textContent = total; $('#bag-n').hidden = !total;
@@ -1033,7 +1093,7 @@ $('#signup').onsubmit = e => {
 $('#account').onclose = () => { if (!me.name) pending = null; };
 $('#regret').onclick = () => $('#regret-box').showModal();
 document.querySelectorAll('.sheet .close').forEach(b => b.onclick = () => b.closest('dialog').close());
-$('#user').onclick = () => { if (me.name) location.hash = 'puntos'; else need(() => {}); };
+$('#user').onclick = () => { if (me.name) location.hash === '#mi-cuenta' ? route() : location.hash = 'mi-cuenta'; else need(() => {}); };
 $('#join').onclick = () => need(() => {});
 $('#bag').onclick = () => { playing = false; schedule(); $('#cart-msg').textContent = ''; $('#cart').showModal(); };
 $('#cart-list').onclick = e => { const i = e.target.dataset.i; if (i !== undefined){ me.cart.splice(i, 1); save(); } };
@@ -1053,20 +1113,22 @@ $('#scan').onsubmit = e => {
   const first = !!me.name && !me.welcome;
   if (first){ me.welcome = true; add(20, `Bienvenida: escaneaste el ${l.name}`); save(); }
   r.innerHTML = `<span class="label">Drop 001 · ${l.name}</span><h2>Remera ${l.color.toLowerCase()}, estampa ${l.print.toLowerCase()}</h2>${barcode(l.code)}
-    ${me.name ? `<p>${first ? 'Bienvenido a Por Lote: sumaste 20 puntos.' : 'Ya tenías tu bono de bienvenida.'}</p><a href="#puntos">Ver mis puntos →</a>` : '<button type="button" class="cta" id="claim">Crear mi cuenta y sumar 20 puntos</button>'}`;
+    ${me.name ? `<p>${first ? 'Bienvenido a Por Lote: sumaste 20 puntos.' : 'Ya tenías tu bono de bienvenida.'}</p><a href="#mi-cuenta">Ver mis puntos →</a>` : '<button type="button" class="cta" id="claim">Crear mi cuenta y sumar 20 puntos</button>'}`;
   $('#claim')?.addEventListener('click', () => need(() => $('#scan').requestSubmit()));
 };
 
 function route(){
   const [page, code] = location.hash.slice(1).split('/');
-  const id = page === 'q' ? 'escanear' : ['escanear','puntos','etiquetas','gorras','comunidad'].includes(page) ? page : 'drop';
+  const id = ['q','escanear','mi-cuenta'].includes(page) ? 'puntos' : ['puntos','etiquetas','gorras','comunidad'].includes(page) ? page : 'drop';
   document.querySelectorAll('main').forEach(m => m.hidden = m.id !== id);
   $('#hero').hidden = $('#how').hidden = $('#faq').hidden = $('#ig').hidden = id !== 'drop';
   scrollTo(0, 0);
   document.querySelectorAll('nav a').forEach(a => a.toggleAttribute('aria-current', false));
-  $(`nav a[href="#${page === 'q' ? 'escanear' : page}"]`)?.setAttribute('aria-current', 'page');
+  $(`nav a[href="#${id === 'puntos' ? 'puntos' : page}"]`)?.setAttribute('aria-current', 'page');
   if (code) $('#code').value = code;
   if (page === 'q') $('#scan').requestSubmit();
+  if (page === 'q') requestAnimationFrame(() => $('#result').scrollIntoView({block:'center'}));
+  if (page === 'mi-cuenta') requestAnimationFrame(() => $(me.name ? '#mine' : '#locked').scrollIntoView());
   if (page === 'remeras') requestAnimationFrame(() => $('#drop').scrollIntoView());
   render();
 }
@@ -1130,7 +1192,7 @@ function showStep(i){
 }
 function playSteps(){
   clearInterval(demo);
-  if (!calm) demo = setInterval(() => { if (!document.hidden && !$('#escanear').hidden) showStep((step + 1) % screens.length); }, 4200);
+  if (!calm) demo = setInterval(() => { if (!document.hidden && !$('#puntos').hidden) showStep((step + 1) % screens.length); }, 4200);
 }
 // Al elegir un paso a mano, queda quieto
 steps.forEach(b => b.onclick = () => { clearInterval(demo); showStep(+b.dataset.ph); });
@@ -1270,6 +1332,35 @@ if (!calm){
     }
   }, {threshold:.25}).observe(how);
 }
+
+// Cupones de ejemplo: se desbloquean según lo que hiciste
+function showPerks(){
+  const list = [
+    ['Descuento en tu próximo lote', 'PL-100-DEMO', me.points >= 100, 'Con 100 puntos'],
+    ['Acceso anticipado al próximo drop', 'PL-ANTES-DEMO', me.welcome, 'Escaneando tu remera'],
+    ['Envío bonificado', 'PL-ENVIO-DEMO', me.log.some(x => x.label === 'Compra'), 'Con tu primera compra'],
+    ['Tu regalo de bienvenida', 'PL-HOLA-DEMO', !!me.name, 'Creando tu cuenta']
+  ];
+  $('#perks').innerHTML = list.map(([title, code, open, how]) => `<li class="${open ? 'open' : ''}"><span class="label">${open ? 'Disponible' : 'Bloqueado'}</span><b>${title}</b><span>${open ? `<code>${code}</code>` : how}</span></li>`).join('');
+}
+
+// Menú hamburguesa (celular): la barra sube desde abajo
+const burger = $('#burger'), mainnav = $('#mainnav');
+function sheet(open){
+  mainnav.classList.toggle('open', open);
+  burger.setAttribute('aria-expanded', open);
+  burger.setAttribute('aria-label', open ? 'Cerrar el menú' : 'Abrir el menú');
+  if (matchMedia('(max-width:600px)').matches) $('.menu').open = open;
+}
+burger.onclick = e => { e.stopPropagation(); sheet(!mainnav.classList.contains('open')); };
+addEventListener('click', e => {
+  if (!mainnav.classList.contains('open') || e.target.closest('#burger')) return;
+  const link = e.target.closest('#mainnav a');
+  if (link && link.hash === location.hash) route();
+  if (link || !e.target.closest('#mainnav') || e.target === mainnav) sheet(false);
+  else if (e.target.closest('.menu summary')) e.preventDefault();
+}, true);
+addEventListener('keydown', e => { if (e.key === 'Escape') sheet(false); });
 
 // Desplegable de productos
 const menu = $('.menu');
