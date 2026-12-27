@@ -743,6 +743,15 @@ header nav#mainnav a[href="#gorras"]::after{content:"Pronto";margin-left:auto;fo
 .hero .hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#161616;opacity:0;transition:opacity 1s;pointer-events:none}
 .hero .hero-media video.on{opacity:1}
 @media (prefers-reduced-motion:reduce){.hero .hero-media video{transition:none}}
+/* Video del hero según el tamaño de pantalla */
+.hero .hero-media video{background:none}
+.reel-bg{position:absolute;inset:-30px;background-size:cover;background-position:50% 40%;filter:blur(22px) brightness(.5);opacity:0;transition:opacity 1s;pointer-events:none}
+.hero-media:has(video.on) .reel-bg{opacity:1}
+.hero-nav{z-index:2}
+/* tablet y ventanas angostas: más alto para que el video se vea grande */
+@media (min-width:481px) and (max-width:800px){.hero .hero-media{height:min(64svh,125vw);min-height:360px}}
+/* celular: un poco más alto para ver el video entero */
+@media (max-width:480px){.hero .hero-media{height:min(112vw,50svh)}}
 </style>
 </head>
 <body>
@@ -765,6 +774,7 @@ header nav#mainnav a[href="#gorras"]::after{content:"Pronto";margin-left:auto;fo
   <div class="hero-media" id="slides">
     <img class="s1 on" src="hero.webp" alt="Modelo sentado sobre el asfalto junto a una remera verde oliva de Por Lote">
     <img class="s2" src="hero-2.webp" alt="Modelo cruzando la calle delante de una remera blanca gigante con la frase Hecho por lote">
+    <div class="reel-bg" aria-hidden="true" style="background-image:url(llego-el-lote.webp)"></div>
     <video src="llego-el-lote.mp4" poster="llego-el-lote.webp" muted loop playsinline preload="metadata" aria-label="Anuncio: una remera gigante cuelga de una grúa en Buenos Aires"></video>
     <div class="hero-nav">
       <button type="button" data-slide="0" aria-label="Foto 1" aria-current="true"><i></i></button>
