@@ -731,6 +731,12 @@ header nav#mainnav a[href="#gorras"]::after{content:"Pronto";margin-left:auto;fo
 #post-list .bubble b{font-size:13px}
 #post-list .bubble small{margin-left:8px;font-weight:400;color:var(--muted);font-size:11px}
 @media (max-width:800px){#post-form .field{flex:none;min-height:46px}}
+/* Sticker de la marca junto al título */
+.co-sticker{position:absolute;z-index:3;right:calc(50% - 340px);top:-6px;width:92px;height:auto;rotate:7deg;filter:drop-shadow(0 8px 14px rgba(0,0,0,.28));animation:co-float 4s ease-in-out infinite;transition:scale .25s}
+.co-sticker:hover{scale:1.12}
+@keyframes co-float{50%{translate:0 -7px}}
+@media (max-width:600px){.co-sticker{right:6px;top:-8px;width:58px}}
+@media (prefers-reduced-motion:reduce){.co-sticker{animation:none}}
 </style>
 </head>
 <body>
@@ -979,6 +985,7 @@ header nav#mainnav a[href="#gorras"]::after{content:"Pronto";margin-left:auto;fo
 
 <main id="comunidad" class="community" hidden>
   <div class="co-head co-banner">
+    <img class="co-sticker" src="sticker-por-lote.webp" alt="Sticker de Por Lote" width="420" height="713">
     <h1><span class="script">Comunidad</span></h1>
     <p class="co-sub">Los lotes en la calle. Arrastrá para girar.</p>
   </div>
