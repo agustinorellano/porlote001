@@ -710,6 +710,17 @@ header nav#mainnav a[href="#gorras"]::after{content:"Pronto";margin-left:auto;fo
 .cam-copy h2{font-size:30px}
 .cam-facts,.cam-actions a{display:none}
 }
+/* Reacciones del carrusel */
+.co-pop{position:absolute;display:flex;align-items:center;gap:6px;height:34px;padding:0 13px;border-radius:999px 999px 999px 4px;background:#efe5c9;color:#161616;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.25);pointer-events:none;animation:co-pop 2.6s cubic-bezier(.2,.9,.3,1) both}
+.co-pop svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.co-pop.olive{background:#3c4329;color:#efe5c9}
+.co-pop.mustard{background:#c9932b}
+.co-pop.like{width:40px;height:40px;padding:0;justify-content:center;border-radius:50%}
+.co-pop.like svg{width:20px;height:20px;fill:currentColor}
+@keyframes co-pop{0%{opacity:0;transform:translateY(18px) scale(.4)}14%{opacity:1;transform:translateY(0) scale(1.08)}22%{transform:translateY(0) scale(1)}80%{opacity:1;transform:translateY(-12px) scale(1)}100%{opacity:0;transform:translateY(-30px) scale(.92)}}
+@media (max-width:600px){.co-pop{height:30px;padding:0 11px;font-size:11px}}
+/* Comunidad sin la línea al lado del título */
+.co-banner h1 .script::after{display:none}
 </style>
 </head>
 <body>
@@ -1510,6 +1521,47 @@ function bend(){
   });
 }
 const visible = () => !$('#comunidad').hidden && !document.hidden;
+// Reacciones de ejemplo que emergen sobre las fotos, como en redes
+const ICON = {
+  like:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-4.6-8-10.5A4.5 4.5 0 0 1 12 6.6a4.5 4.5 0 0 1 8 2.900C20 15.400 12 20 12 20z"/></svg>',
+  talk:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>',
+  qr:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 18v2"/></svg>',
+  save:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg>'
+};
+const POPS = [['like',''], ['qr','QR escaneado','olive'], ['talk','Lo quiero'], ['like','','mustard'], ['qr','+ puntos','mustard'], ['save','Guardado','olive']];
+let popAt = 0, lastCard = null;
+function pop(card, [icon, text, tone = ''], x, y){
+  const fig = card.querySelector('figure');
+  if (fig.querySelectorAll('.co-pop').length > 1) return;
+  const b = document.createElement('span');
+  b.className = `co-pop ${tone} ${text ? '' : 'like'}`;
+  b.setAttribute('aria-hidden', 'true');
+  b.innerHTML = ICON[icon] + text;
+  if (x === undefined){ b.style.top = 14 + Math.random() * 40 + '%'; b.style[popAt % 2 ? 'left' : 'right'] = '10px'; }
+  else { b.style.left = x - 20 + 'px'; b.style.top = y - 20 + 'px'; }
+  b.addEventListener('animationend', () => b.remove());
+  fig.append(b);
+}
+setInterval(() => {
+  if (!visible() || calm) return;
+  const box = curve.getBoundingClientRect();
+  if (box.bottom < 0 || box.top > innerHeight) return;
+  const seen = cards.filter(c => { const r = c.getBoundingClientRect(); return c !== lastCard && r.left >= 0 && r.right <= innerWidth && +c.style.opacity > .5; });
+  if (!seen.length && !lastCard) return;
+  lastCard = seen.length ? seen[Math.floor(Math.random() * seen.length)] : null;
+  if (lastCard) pop(lastCard, POPS[popAt++ % POPS.length]);
+}, 1300);
+// Tocar una foto (sin arrastrar) deja un me gusta
+let tapAt = null;
+curve.addEventListener('pointerdown', e => tapAt = [e.clientX, e.clientY]);
+curve.addEventListener('pointerup', e => {
+  const card = cards.find(c => { const r = c.getBoundingClientRect(); return +c.style.opacity > .5 && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; });
+  if (card && tapAt && Math.hypot(e.clientX - tapAt[0], e.clientY - tapAt[1]) < 8){
+    const r = card.querySelector('figure').getBoundingClientRect();
+    pop(card, ['like','','mustard'], e.clientX - r.left, e.clientY - r.top);
+  }
+  tapAt = null;
+});
 (function spin(){
   if (visible()){
     spot += (goal - spot) * (calm || grab ? 1 : .08);
