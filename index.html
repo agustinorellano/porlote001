@@ -739,6 +739,10 @@ header nav#mainnav a[href="#gorras"]::after{content:"Pronto";margin-left:auto;fo
 .co-serie img{display:block;width:100%;max-width:200px;height:auto;rotate:var(--r);filter:drop-shadow(0 10px 16px rgba(0,0,0,.24));transition:rotate .3s,scale .3s,translate .3s;cursor:pointer}
 .co-serie img:hover,.co-serie img:active{rotate:0deg;scale:1.08;translate:0 -8px}
 @media (max-width:600px){.co-serie{margin-top:40px}.co-serie ul{grid-template-columns:1fr 1fr;gap:18px}.co-serie img{max-width:140px}}
+/* Hero: tercera diapositiva con video, entera y sin recortar */
+.hero .hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#161616;opacity:0;transition:opacity 1s;pointer-events:none}
+.hero .hero-media video.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.hero .hero-media video{transition:none}}
 </style>
 </head>
 <body>
@@ -761,9 +765,11 @@ header nav#mainnav a[href="#gorras"]::after{content:"Pronto";margin-left:auto;fo
   <div class="hero-media" id="slides">
     <img class="s1 on" src="hero.webp" alt="Modelo sentado sobre el asfalto junto a una remera verde oliva de Por Lote">
     <img class="s2" src="hero-2.webp" alt="Modelo cruzando la calle delante de una remera blanca gigante con la frase Hecho por lote">
+    <video src="llego-el-lote.mp4" poster="llego-el-lote.webp" muted loop playsinline preload="metadata" aria-label="Anuncio: Llegó el lote. Una remera gigante cuelga de una grúa en Buenos Aires"></video>
     <div class="hero-nav">
       <button type="button" data-slide="0" aria-label="Foto 1" aria-current="true"><i></i></button>
       <button type="button" data-slide="1" aria-label="Foto 2" aria-current="false"><i></i></button>
+      <button type="button" data-slide="2" aria-label="Video" aria-current="false"><i></i></button>
       <button type="button" id="hero-play" aria-label="Pausar las fotos">❚❚</button>
     </div>
   </div>
@@ -1460,20 +1466,30 @@ function route(){
 $('#labels').innerHTML = lots.filter(l => !l.soon).map(l =>
   `<div class="card tags"><h2>${l.name} · ${l.color}</h2>${barcode(l.code)}${qr(SITE + '#q/' + l.code)}</div>`).join('');
 $('#print').onclick = () => print();
-// Portada: alterna las dos fotos
-const shots = [...document.querySelectorAll('#slides img')];
-let shot = 0, rolling = !calm, roll;
+// Portada: alterna las dos fotos y el video
+const shots = [...document.querySelectorAll('#slides img, #slides video')];
+const reel = $('#slides video');
+reel.muted = true;
+let shot = 0, rolling = !calm, roll, heroSeen = true;
+function reelSync(){
+  if (rolling && heroSeen && !document.hidden && reel.classList.contains('on')) reel.play().catch(() => {}); else reel.pause();
+}
 function showShot(i){
+  if (shots[i] === reel && !reel.classList.contains('on')) reel.currentTime = 0;
   shot = i;
   shots.forEach((s, k) => s.classList.toggle('on', k === i));
   document.querySelectorAll('[data-slide]').forEach((b, k) => b.setAttribute('aria-current', k === i));
+  reelSync();
 }
 function playShots(){
   clearInterval(roll);
   $('#hero-play').textContent = rolling ? '❚❚' : '▶';
   $('#hero-play').setAttribute('aria-label', rolling ? 'Pausar las fotos' : 'Reproducir las fotos');
-  if (rolling) roll = setInterval(() => { if (!document.hidden && !$('#hero').hidden) showShot((shot + 1) % shots.length); }, 7500);
+  if (rolling) roll = setInterval(() => { if (!document.hidden && !$('#hero').hidden) showShot((shot + 1) % shots.length); }, 8000);
+  reelSync();
 }
+new IntersectionObserver(([e]) => { heroSeen = e.isIntersecting; reelSync(); }).observe($('#slides'));
+document.addEventListener('visibilitychange', reelSync);
 document.querySelectorAll('[data-slide]').forEach(b => b.onclick = () => { showShot(+b.dataset.slide); playShots(); });
 $('#hero-play').onclick = () => { rolling = !rolling; playShots(); };
 playShots();
