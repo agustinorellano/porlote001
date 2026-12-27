@@ -721,6 +721,16 @@ header nav#mainnav a[href="#gorras"]::after{content:"Pronto";margin-left:auto;fo
 @media (max-width:600px){.co-pop{height:30px;padding:0 11px;font-size:11px}}
 /* Comunidad sin la línea al lado del título */
 .co-banner h1 .script::after{display:none}
+/* Comentarios de las notas */
+#post-list{gap:14px}
+#post-list li.com{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:start}
+#post-list .ava{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#3c4329;color:#efe5c9;font-weight:700;font-size:13px}
+#post-list li.brandsays{margin-left:46px}
+#post-list li.brandsays .ava{background:#c9932b;color:#161616}
+#post-list .bubble{justify-self:start;padding:10px 14px;border-radius:4px 18px 18px 18px;background:#fff;line-height:1.45}
+#post-list .bubble b{font-size:13px}
+#post-list .bubble small{margin-left:8px;font-weight:400;color:var(--muted);font-size:11px}
+@media (max-width:800px){#post-form .field{flex:none;min-height:46px}}
 </style>
 </head>
 <body>
@@ -924,7 +934,7 @@ header nav#mainnav a[href="#gorras"]::after{content:"Pronto";margin-left:auto;fo
     <input class="field" id="post-text" maxlength="200" placeholder="Escribí tu comentario" aria-label="Tu comentario" autocomplete="off">
     <button class="cta">Comentar</button>
   </form>
-  <p class="muted post-note">Demo: tu comentario se guarda solo en este navegador.</p>
+  <p class="muted post-note">Demo: los comentarios marcados como ejemplo son simulados. El tuyo se guarda solo en este navegador.</p>
 </dialog>
 
 <dialog id="account" class="sheet" aria-labelledby="account-title">
@@ -1589,15 +1599,32 @@ const POSTS = [
 ];
 $('#co-posts').innerHTML = POSTS.map((x, i) => `<button type="button" class="co-post" data-post="${i}"><img src="${x.img}" alt="" loading="lazy"><span class="co-cover"><span class="label">${x.tag}</span><b>${x.title}</b></span></button>`).join('');
 $('#news-posts').innerHTML = $('#co-posts').innerHTML;
+// Comentarios de ejemplo: no son de personas reales
+const SAMPLES = [
+  [{who:'Cami', text:'Me gusta que cada prenda diga de qué lote es.'},
+   {who:'Nacho', text:'¿Cómo sé de qué lote es la mía?'},
+   {who:'Por Lote', text:'Lo dice la prenda y también al escanear el QR.', reply:true}],
+  [{who:'Juli', text:'Voto bordó, sin dudas.'},
+   {who:'Tomi', text:'Azul noche quedaría tremendo.'},
+   {who:'Por Lote', text:'El voto se hace desde Productos, en el Lote 005.', reply:true}],
+  [{who:'Sofi', text:'No sabía lo de secarla a la sombra.'},
+   {who:'Lauti', text:'¿Se puede usar secarropas?'},
+   {who:'Por Lote', text:'Mejor no: secala al aire y a la sombra.', reply:true}]
+];
 let reading = 0;
 function comments(){
-  const list = (me.notes || {})[reading] || [];
-  $('#post-list').replaceChildren(...(list.length ? list : [null]).map(c => {
+  const mine = (me.notes || {})[reading] || [];
+  const list = [...SAMPLES[reading].map(c => ({...c, sample:true})), ...mine];
+  $('#post-list').replaceChildren(...list.map(c => {
     const li = document.createElement('li');
-    if (!c){ li.className = 'muted'; li.textContent = 'Todavía no hay comentarios. Dejá el primero.'; return li; }
-    const who = document.createElement('b');
-    who.textContent = c.who;
-    li.append(who, c.text);
+    li.className = c.reply ? 'com brandsays' : 'com';
+    const ava = Object.assign(document.createElement('span'), {className:'ava', textContent:c.who[0].toUpperCase()});
+    ava.setAttribute('aria-hidden', 'true');
+    const bubble = Object.assign(document.createElement('div'), {className:'bubble'});
+    const who = Object.assign(document.createElement('b'), {textContent:c.who});
+    if (c.sample) who.append(Object.assign(document.createElement('small'), {textContent:'Ejemplo'}));
+    bubble.append(who, c.text);
+    li.append(ava, bubble);
     return li;
   }));
 }
